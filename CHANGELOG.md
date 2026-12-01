@@ -6,27 +6,21 @@ This project follows semantic versioning once public releases are tagged.
 
 ## Unreleased
 
-- Added management-key generation feedback with typed confirmation, optional comments, and opt-in retries.
+## 0.7.0 - 2026-11-30
 
-- Added aggregate session costs with harness, model, turn-range, and pagination filters and typed snapshot metadata.
+### Added
 
-- Added public app rankings with date, category, sort, and pagination filters and exact token totals.
+- Management APIs for BYOK, guardrails and their assignments, observability destinations, preset configuration and versions, external users, and organization settings.
+- Async pagination for workspace and organization members.
+- Server-tool catalog and analytics metadata and queries, including classifier grouping and filtering.
+- Unified benchmarks, task classification market shares, public app rankings, and aggregate session costs.
+- Management-key generation feedback with optional comments, typed confirmation, and opt-in retries.
 
-- Added task classification market shares with a typed seven-day window, macro-category totals, and top models per task.
+### Compatibility and operational notes
 
-- Added the unified benchmark catalog with typed results for Artificial Analysis, Design Arena, and OpenRouter evaluations and search benchmarks.
-
-- Extracted the legacy API model bundle into 18 domain files in the same module, preserving all 142 declarations, public names, defaults, Codable behavior, and private helper access. Existing domain model files remain unchanged.
-- Split client endpoints/resource facades into same-module family extensions and extracted configuration, options, errors, shared streaming, multipart, and path helpers. Public names, signatures, defaults, and declaration bodies are preserved; no endpoint coverage or behavior changes are intended.
-- Added management-key organization settings GET/PATCH APIs with a required filtered-dashboard-catalog Boolean, explicit false encoding, and unchanged organization member APIs. Dated-snapshot coverage is now 94/146 operations.
-- Added all five management-key external-user registration APIs, explicit inactive filtering, integer totals, safe tracking-ID paths, and HTTP 204 soft deactivation without JSON decoding. Registration state does not enforce inference access. Dated-snapshot coverage is now 92/146 operations.
-- Added all seven preset configuration/version APIs with management authentication, typed or direct JSON-object write bodies, nullable version models, and no inference/SSE or body rewriting. Snapshot coverage is now 87/146 operations.
-- Added all five management-key observability destination APIs, common typed metadata and filters, extensible provider config objects, nullable PATCH clearing, soft-deletion confirmation, and config-redacted diagnostics. Snapshot coverage is now 80/146 operations.
-- Added all 13 management-key guardrail operations: policy CRUD, global/scoped key/member assignment listing, and bulk assignment/removal. Models include current privacy, region, budget, training, and typed content-filter settings with explicit nullable PATCH updates.
-- Refreshed endpoint inventory to the October 31 146-operation snapshot; Swift implements 75 operations. Alpha Extractions remains unimplemented.
-- Added management-key BYOK list/create/get/update/delete APIs, typed masked responses, secret-redacted requests, and explicit omit/null/value PATCH settings.
-- Added a repeatable Swift/Zig tracker comparison tool and a shared 145-operation OpenAPI baseline; Swift now implements 62 operations in that snapshot.
-- Added on-demand async member pagination via `workspaces.members` and `organization.members`, with independent iterators, cancellation checks, and terminal error propagation. Existing page methods remain available.
+- Split the client and models into domain files. SwiftPM's API compatibility check detected no breaking changes against v0.6.0.
+- Preset POSTs write configuration versions. External-user deletion soft-deactivates the registration. A repeat generation-feedback submission returns HTTP 409 and preserves the first submission.
+- The SDK implements 103 of 146 operations in the October 31 OpenAPI inventory. The [parity roadmap](PLAN.md) tracks remaining endpoint and field-level work.
 
 ## 0.6.0 - 2026-10-29
 

@@ -31,20 +31,12 @@ model bundle is also extracted into domain files with unchanged declarations.
 Continue new APIs in
 their appropriate family files; endpoint coverage targets below are unchanged.
 
-## P0 — Establish a comparable baseline
+## Open baseline questions
 
-- [x] Compare both method/path inventories against the **same saved OpenAPI
-  snapshot**, recording its date and digest. Normalize path parameter names and
-  expand combined HTTP verbs. Distinguish current-spec, retained/non-spec,
-  deprecated, and unimplemented operations rather than comparing headline counts.
-  Results and limitations: [shared snapshot baseline](docs/reference/sdk-parity.md).
-- [x] Record a repeatable cross-SDK route diff with
-  `scripts/compare_api_coverage.py`; snapshot auth and the known server override
-  are recorded in the baseline. This is an explicit review tool, not a CI gate
-  or a full auth/server-override validator.
-- [x] Resolve preset POST semantics: the verified October 31 specification says
-  configuration writes/new versions, not inference. Zig's coverage wording and
-  chat-body `stream = false` rewrite still need correction.
+The [shared snapshot baseline](docs/reference/sdk-parity.md) records the route
+comparison, snapshot digest, and scope. Use `scripts/compare_api_coverage.py`
+to repeat the route comparison.
+
 - [ ] Resolve audio request encoding: Zig transcription serializes JSON
   `input_audio` (`Zig: src/audio.zig`), whereas Swift constructs a multipart file
   upload. Check the current official contract, not whichever SDK was implemented first.
@@ -53,87 +45,17 @@ their appropriate family files; endpoint coverage targets below are unchanged.
   inventory and acknowledged as missing in Zig's coverage. Reconfirm its contract
   and availability in the shared snapshot before scheduling implementation.
 
-## P1 — Close coherent Swift management API gaps
+## Remaining Swift endpoint families
 
-These groups are implemented in Zig and absent from Swift at the review baseline.
-BYOK, guardrails, observability destinations, presets, external-user management,
-and organization settings are implemented. The server-tool catalog and analytics
-meta/query are implemented, along with the unified benchmark catalog and task
-classification market shares. Public app rankings and session costs are also implemented.
-Generation feedback completes this data and discovery milestone.
-Continue with private endpoints before expanding pagination convenience APIs.
+The management and data/discovery milestones shipped in v0.7.0. See the
+[changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
+for completed work. Private endpoints are next.
 
-- [x] **BYOK (5 operations):** list/create at `/byok`; get/update/delete at
-  `/byok/{id}`. Reference: `Zig: src/byok.zig`, `ByokResource` in `src/client.zig`.
-  Preserve management authentication, workspace/provider filters, explicit-null
-  versus omitted update values, and request-only provider secrets.
-  Swift follows the October 30 schema, including policy fields absent from the
-  reviewed Zig models; Zig still needs a BYOK field-parity follow-up.
-- [x] **Guardrails (13 operations):** CRUD, global key/member assignment reads,
-  per-guardrail assignment reads, and bulk key/member assignment/removal.
-  Reference: `Zig: src/guardrails.zig`, `GuardrailsResource`.
-  Swift follows the October 31 schema, with typed filters, nullable PATCH fields,
-  and current privacy/region/training policies. See [guardrails](docs/guides/guardrails.md).
-- [x] **Observability destinations (5 operations):** list/create/get/update/delete.
-  Reference: `Zig: src/observability.zig`, `ObservabilityDestinationsResource`.
-  Swift uses the verified October 31 snapshot, common typed metadata and filters,
-  extensible object configs, and config-redacted diagnostics. Provider-specific
-  config validation remains server-owned; see [observability](docs/guides/observability.md).
+Check upstream contracts and account access before each milestone. Add resource
+aliases and typed models, with offline coverage for authentication, query/path
+encoding, omission and null handling, and API errors. Keep secrets out of
+diagnostics and document destructive operations and retry behavior.
 
-For each group, add Swift resource aliases and models, request/response fixtures,
-authentication/query/path tests, omission/null tests where applicable, and error
-tests. Keep secrets out of descriptions and logs. Document destructive operations
-and ambiguous-mutation retry risks. Update endpoint counts only when implemented.
-
-## P2 — Close remaining Swift endpoint-family gaps
-
-All groups below have Zig implementations; account access and contract stability
-must be checked independently before implementation. Split these into bounded
-milestones rather than one large port.
-
-- [x] **Presets:** list/get, version list/get, and the three POST configuration
-  routes. Configuration-only semantics confirmed from the verified specification.
-  Reference: `Zig: src/presets.zig`.
-  Swift offers typed and direct JSON-object write bodies, required-nullable version
-  handling, safe slug/version escaping, and no stream/body rewriting.
-- [x] **External users:** list/create/get/update/delete under `/external-users`.
-  Preserve soft-deactivation and HTTP 204 semantics; do not describe deletion as
-  revoking inference access. Reference: `Zig: src/end_users.zig`.
-  Swift uses the verified October 31 snapshot, required registration fields,
-  integer totals, explicit inactive filters, safe IDs/dot-segment rejection, and
-  bodyless deletion through the existing authenticated transport execution path.
-  Fresh November 3 snapshot retrieval was not successfully validated.
-- [x] **Organization settings:** GET/PATCH `/organization/settings`.
-  Reference: `Zig: src/organization.zig`.
-  Swift preserves the required filtered-dashboard-catalog Boolean, including false;
-  no null clearing or default omission is invented. Member APIs remain available.
-  Contract source remains the verified October 31 snapshot, not a fresh download.
-- [x] **Server-tool catalog:** GET `/tools` and `/tools/{name}`, typed models,
-  optional offset/limit/API-format filters, native model details, safe name escaping,
-  and offline fixtures. Focused November 4 schema review; cross-SDK field parity
-  and live alias-redirect validation remain unverified. See [catalog guide](docs/guides/server-tools.md).
-- [x] **Analytics meta/query:** GET `/analytics/meta` and POST `/analytics/query`,
-  typed query and metadata models, classifier options, dynamic rows, and offline fixtures.
-  Focused November 4 schema review; live management-key access and cross-SDK field
-  parity remain unverified. See [analytics guide](docs/guides/analytics.md).
-- [x] **Benchmarks:** GET `/benchmarks` with all documented filters, four typed
-  result variants, and source attribution metadata. Reviewed the endpoint schema
-  on November 30 and verified with offline fixtures. Live behavior and Zig field
-  parity remain unverified. See [benchmark results](docs/guides/benchmarks.md).
-- [x] **Task classifications:** GET `/classifications/task` with the optional
-  seven-day window, typed market shares, and attribution guidance. Reviewed the
-  November 30 OpenAPI schema and verified the wire behavior with offline fixtures.
-- [x] **App rankings:** GET `/datasets/app-rankings` with date, category, sort,
-  and offset filters, exact token counts, and attribution guidance. Reviewed the
-  November 30 OpenAPI schema and verified wire behavior with offline fixtures.
-- [x] **Session costs:** GET `/datasets/session-cost` with harness, model, turn
-  range, and offset filters, typed median USD costs, and nullable snapshot
-  metadata. Reviewed the November 30 OpenAPI schema and verified wire behavior
-  with offline fixtures.
-- [x] **Generation feedback:** POST `/generation/feedback` with management-key
-  authentication, typed request and confirmation, and opt-in retries. Reviewed
-  the November 30 OpenAPI schema and verified wire behavior, including HTTP 409
-  and timeout handling, with offline fixtures.
 - [ ] **Private endpoints:** list/get/create/update/delete, activate, disable,
   enable, validate, and pricing update. Preserve entitlement requirements,
   decimal-string pricing, and partial-failure draft data.
@@ -159,13 +81,13 @@ milestones rather than one large port.
   SDKs; absence from a newer spec alone does not prove removal.
   Reference: `Zig: src/interns.zig`, `src/datasets.zig`.
 
-## P3 — Align behavior on shared endpoints
+## Align behavior on shared endpoints
 
 - [ ] **Zig follow-up: external-user totals.** The reviewed schema requires an
   integer `total_count`; Zig currently models it as `f64`. Align integer validation
   with Swift, without inventing hard-deletion or inference-access semantics.
-- [ ] **Zig follow-up: preset semantics.** Correct inference labels for preset
-  configuration writes and stop forcing chat `stream = false`. Preserve the
+- [ ] **Zig follow-up: preset semantics.** The October 31 specification defines
+  preset POSTs as configuration writes. Correct inference labels and stop forcing chat `stream = false`. Preserve the
   supplied body, server-owned config selection, nullable version references, and
   required nonnull config objects; review path escaping and version-write retries.
 - [ ] **Zig follow-up: observability policies.** Add regions and all four broadcast
