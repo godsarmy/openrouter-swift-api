@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-01
+
+- Updated the testing guide to record the Xcode toolchain used in macOS CI.
+
 ## 2026-11-30
 
 - Added generation feedback usage and retry guidance. The SDK covers 103 of 146 operations in the October 31 inventory.

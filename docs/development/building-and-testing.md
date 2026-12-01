@@ -19,7 +19,8 @@ swift build --configuration debug
 swift test
 ```
 
-CI builds and tests on Linux and macOS using Swift 6.0. A normal `swift test` run
+CI builds and tests with Swift 6.0 on Linux and Xcode’s bundled Swift on macOS.
+A normal `swift test` run
 does not need an API key; live integration tests are skipped unless explicitly
 enabled. Use [WSL development](../getting-started/wsl-development.md) for Linux setup.
 
