@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 102 |
-| Current-spec operations not implemented | 44 |
+| Current-spec operations implemented by the SDK | 103 |
+| Current-spec operations not implemented | 43 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -391,7 +391,7 @@ availability, and server override before implementing it.
 | [ ] | POST | `/containers/{container_id}/files/{file_id}/promote` | `promoteContainerFile` |
 | [ ] | POST | `/credits/coinbase` | `createCoinbaseCharge` |
 | [x] | POST | `/external-users` | `createExternalUser`; alias: `client.externalUsers.create` |
-| [ ] | POST | `/generation/feedback` | `submitGenerationFeedback` |
+| [x] | POST | `/generation/feedback` | `submitGenerationFeedback`; alias `client.generations.submitFeedback`; [usage and retries](../guides/resources.md#generation-feedback) |
 | [ ] | POST | `/oauth/token` | `createOauthToken` |
 | [ ] | POST | `/private-endpoints` | `createPrivateEndpoint` |
 | [ ] | POST | `/private-endpoints/{id}/activate` | `activatePrivateEndpoint` |

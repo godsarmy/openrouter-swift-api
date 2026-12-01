@@ -2,6 +2,8 @@
 
 ## 2026-11-30
 
+- Added generation feedback usage and retry guidance. The SDK covers 103 of 146 operations in the October 31 inventory.
+
 - Added session cost usage and attribution guidance. The SDK covers 102 of 146 operations in the October 31 inventory.
 
 - Added app rankings usage and attribution guidance. The SDK covers 101 of 146 operations in the October 31 inventory.

@@ -208,6 +208,91 @@ final class OpenRouterGenerationsTests: XCTestCase {
     }
   }
 
+  func testSubmitFeedbackWireShapeAndAlias() async throws {
+    for comment in [nil, "Sample feedback"] as [String?] {
+      let feedback = SubmitGenerationFeedbackRequest(
+        generationID: "gen-example", category: "incorrect_response", comment: comment)
+      URLProtocolGenerationsStub.handler = { request in
+        XCTAssertEqual(request.httpMethod, "POST")
+        XCTAssertEqual(request.url?.path, "/api/v1/generation/feedback")
+        XCTAssertNil(request.url?.query)
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer test-key")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/json")
+        let body = try XCTUnwrap(requestBodyData(request))
+        let json = try JSONDecoder().decode([String: String].self, from: body)
+        var expected = ["generation_id": "gen-example", "category": "incorrect_response"]
+        expected["comment"] = comment
+        XCTAssertEqual(json, expected)
+        let response = try XCTUnwrap(
+          HTTPURLResponse(
+            url: XCTUnwrap(request.url), statusCode: 200, httpVersion: nil, headerFields: nil))
+        return (response, Data(#"{"data":{"success":true}}"#.utf8))
+      }
+
+      let result: SubmitGenerationFeedbackResponse
+      if comment == nil {
+        result = try await makeClient().submitGenerationFeedback(feedback)
+      } else {
+        result = try await makeClient().generations.submitFeedback(feedback)
+      }
+      XCTAssertTrue(result.data.success)
+    }
+  }
+
+  func testSubmitFeedbackPreservesAPIErrors() async throws {
+    let feedback = SubmitGenerationFeedbackRequest(generationID: "gen-example", category: "other")
+    for status in [400, 401, 403, 404, 409, 429, 500, 503] {
+      URLProtocolGenerationsStub.handler = { request in
+        let response = try XCTUnwrap(
+          HTTPURLResponse(
+            url: XCTUnwrap(request.url), statusCode: status, httpVersion: nil, headerFields: nil))
+        return (response, Data(#"{"error":{"code":\#(status),"message":"feedback error"}}"#.utf8))
+      }
+      do {
+        _ = try await makeClient().submitGenerationFeedback(feedback)
+        XCTFail("Expected API error")
+      } catch let error as OpenRouterError {
+        guard case .apiError(let actual, let code, let message, _) = error else {
+          return XCTFail("Unexpected error: \(error)")
+        }
+        XCTAssertEqual(actual, status)
+        XCTAssertEqual(code, status)
+        XCTAssertEqual(message, "feedback error")
+      }
+    }
+  }
+
+  func testSubmitFeedbackConnectionRetriesAreOptIn() async throws {
+    let feedback = SubmitGenerationFeedbackRequest(generationID: "gen-example", category: "other")
+    let backoff = RetryPolicy.backoff(
+      maxAttempts: 2, initialDelay: 0, maxDelay: 0, exponent: 1, retryStatusCodes: [],
+      retryConnectionErrors: true)
+    for retries in [nil, backoff] as [RetryPolicy?] {
+      let attempts = expectation(description: "Feedback attempts")
+      attempts.expectedFulfillmentCount = retries == nil ? 1 : 2
+      attempts.assertForOverFulfill = true
+      URLProtocolGenerationsStub.handler = { _ in
+        attempts.fulfill()
+        throw URLError(.timedOut)
+      }
+      do {
+        _ = try await makeClient().submitGenerationFeedback(
+          feedback, options: retries.map { RequestOptions(retries: $0) })
+        XCTFail("Expected timeout")
+      } catch let error as URLError {
+        XCTAssertEqual(error.code, .timedOut)
+      }
+      await fulfillment(of: [attempts], timeout: 1)
+    }
+  }
+
+  func testFeedbackRequiresPositiveConfirmation() throws {
+    for json in [#"{"data":{}}"#, #"{"data":{"success":false}}"#] {
+      XCTAssertThrowsError(
+        try JSONDecoder().decode(SubmitGenerationFeedbackResponse.self, from: Data(json.utf8)))
+    }
+  }
+
   private func makeClient() -> OpenRouterClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [URLProtocolGenerationsStub.self]

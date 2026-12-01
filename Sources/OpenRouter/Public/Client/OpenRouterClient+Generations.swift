@@ -48,6 +48,16 @@ extension OpenRouterClient {
     )
   }
 
+  /// Submits feedback for a generation using a management key.
+  /// Retries are opt-in. If an earlier attempt recorded feedback, a repeat returns HTTP 409.
+  public func submitGenerationFeedback(
+    _ request: SubmitGenerationFeedbackRequest, options: RequestOptions? = nil
+  ) async throws -> SubmitGenerationFeedbackResponse {
+    try await transport.post(
+      path: "generation/feedback", requestBody: request,
+      responseType: SubmitGenerationFeedbackResponse.self, options: options)
+  }
+
   public var generations: GenerationsResource { GenerationsResource(client: self) }
 
   public struct GenerationsResource: Sendable {
@@ -58,6 +68,12 @@ extension OpenRouterClient {
       options: RequestOptions? = nil
     ) async throws -> GenerationResponse {
       try await client.getGeneration(id: id, options: options)
+    }
+
+    public func submitFeedback(
+      _ request: SubmitGenerationFeedbackRequest, options: RequestOptions? = nil
+    ) async throws -> SubmitGenerationFeedbackResponse {
+      try await client.submitGenerationFeedback(request, options: options)
     }
 
     public func content(

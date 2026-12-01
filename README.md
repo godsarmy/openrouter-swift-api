@@ -73,7 +73,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Task classification market share](docs/guides/resources.md#task-classification-market-share) is available.
 [Public app rankings](docs/guides/resources.md#app-rankings) are available.
 [Session costs](docs/guides/resources.md#session-costs) are available.
-**Next in data and discovery is generation feedback.**
+[Generation feedback](docs/guides/resources.md#generation-feedback) is available.
+**Next in endpoint parity is private endpoints.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

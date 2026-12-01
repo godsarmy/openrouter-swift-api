@@ -41,6 +41,28 @@ let generationRaw = try await client.getGenerationRaw(id: "gen_123")
 let generationContentRaw = try await client.listGenerationContentRaw(id: "gen_123")
 ```
 
+## Generation feedback
+
+Use a management key to submit structured feedback on a generation made by your
+account.
+
+```swift
+let result = try await client.generations.submitFeedback(
+  .init(generationID: "gen-example", category: "incorrect_response",
+        comment: "The response repeated the same paragraph."))
+print(result.data.success)
+```
+
+The same API is available as `client.submitGenerationFeedback(_:options:)`.
+The comment is optional and can contain up to 1,000 characters. OpenRouter
+validates the generation ID and category.
+
+Requests use a single attempt by default. A timeout can leave the outcome
+unknown. OpenRouter keeps the first submission per account and generation.
+A repeat returns HTTP 409, which the SDK surfaces as an API error. A conflict
+confirms that feedback already exists but does not identify the stored content.
+[OpenRouter OpenAPI specification](https://openrouter.ai/openapi.json)
+
 ## Discovery, credits, and activity
 
 ```swift

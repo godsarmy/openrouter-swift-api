@@ -6,6 +6,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ## Unreleased
 
+- Added management-key generation feedback with typed confirmation, optional comments, and opt-in retries.
+
 - Added aggregate session costs with harness, model, turn-range, and pagination filters and typed snapshot metadata.
 
 - Added public app rankings with date, category, sort, and pagination filters and exact token totals.

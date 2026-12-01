@@ -60,7 +60,8 @@ BYOK, guardrails, observability destinations, presets, external-user management,
 and organization settings are implemented. The server-tool catalog and analytics
 meta/query are implemented, along with the unified benchmark catalog and task
 classification market shares. Public app rankings and session costs are also implemented.
-Continue with generation feedback before expanding pagination convenience APIs.
+Generation feedback completes this data and discovery milestone.
+Continue with private endpoints before expanding pagination convenience APIs.
 
 - [x] **BYOK (5 operations):** list/create at `/byok`; get/update/delete at
   `/byok/{id}`. Reference: `Zig: src/byok.zig`, `ByokResource` in `src/client.zig`.
@@ -129,8 +130,10 @@ milestones rather than one large port.
   range, and offset filters, typed median USD costs, and nullable snapshot
   metadata. Reviewed the November 30 OpenAPI schema and verified wire behavior
   with offline fixtures.
-- [ ] **Remaining data and discovery:** generation feedback. Reference:
-  `Zig: src/generation.zig`. Retain feedback retry cautions.
+- [x] **Generation feedback:** POST `/generation/feedback` with management-key
+  authentication, typed request and confirmation, and opt-in retries. Reviewed
+  the November 30 OpenAPI schema and verified wire behavior, including HTTP 409
+  and timeout handling, with offline fixtures.
 - [ ] **Private endpoints:** list/get/create/update/delete, activate, disable,
   enable, validate, and pricing update. Preserve entitlement requirements,
   decimal-string pricing, and partial-failure draft data.
