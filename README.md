@@ -71,7 +71,9 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Analytics meta/query](docs/guides/analytics.md) is implemented.
 [Benchmark results](docs/guides/benchmarks.md) are available through the unified catalog.
 [Task classification market share](docs/guides/resources.md#task-classification-market-share) is available.
-**Next in data and discovery is app rankings.**
+[Public app rankings](docs/guides/resources.md#app-rankings) are available.
+[Session costs](docs/guides/resources.md#session-costs) are available.
+**Next in data and discovery is generation feedback.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

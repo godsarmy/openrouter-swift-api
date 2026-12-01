@@ -57,6 +57,43 @@ extension OpenRouterClient {
     )
   }
 
+  /// Gets public app rankings for an inclusive UTC date window using any valid API key.
+  /// The server resolves default dates and validates filter and pagination values.
+  public func getAppRankings(
+    category: String? = nil, subcategory: String? = nil, sort: String? = nil,
+    startDate: String? = nil, endDate: String? = nil, limit: Int? = nil, offset: Int? = nil,
+    options: RequestOptions? = nil
+  ) async throws -> AppRankingsResponse {
+    var queryItems: [URLQueryItem] = []
+    if let category { queryItems.append(.init(name: "category", value: category)) }
+    if let subcategory { queryItems.append(.init(name: "subcategory", value: subcategory)) }
+    if let sort { queryItems.append(.init(name: "sort", value: sort)) }
+    if let startDate { queryItems.append(.init(name: "start_date", value: startDate)) }
+    if let endDate { queryItems.append(.init(name: "end_date", value: endDate)) }
+    if let limit { queryItems.append(.init(name: "limit", value: String(limit))) }
+    if let offset { queryItems.append(.init(name: "offset", value: String(offset))) }
+    return try await transport.get(
+      path: "datasets/app-rankings", queryItems: queryItems,
+      responseType: AppRankingsResponse.self, options: options)
+  }
+
+  /// Gets published aggregate median session costs using any valid API key.
+  /// The server applies default pagination and validates the supplied filters.
+  public func getSessionCost(
+    appSlug: String? = nil, model: String? = nil, turnRange: String? = nil,
+    limit: Int? = nil, offset: Int? = nil, options: RequestOptions? = nil
+  ) async throws -> SessionCostResponse {
+    var queryItems: [URLQueryItem] = []
+    if let appSlug { queryItems.append(.init(name: "app_slug", value: appSlug)) }
+    if let model { queryItems.append(.init(name: "model", value: model)) }
+    if let turnRange { queryItems.append(.init(name: "turn_range", value: turnRange)) }
+    if let limit { queryItems.append(.init(name: "limit", value: String(limit))) }
+    if let offset { queryItems.append(.init(name: "offset", value: String(offset))) }
+    return try await transport.get(
+      path: "datasets/session-cost", queryItems: queryItems,
+      responseType: SessionCostResponse.self, options: options)
+  }
+
   public var activity: ActivityResource { ActivityResource(client: self) }
 
   public var datasets: DatasetsResource { DatasetsResource(client: self) }
@@ -85,6 +122,25 @@ extension OpenRouterClient {
 
   public struct DatasetsResource: Sendable {
     fileprivate let client: OpenRouterClient
+
+    public func appRankings(
+      category: String? = nil, subcategory: String? = nil, sort: String? = nil,
+      startDate: String? = nil, endDate: String? = nil, limit: Int? = nil, offset: Int? = nil,
+      options: RequestOptions? = nil
+    ) async throws -> AppRankingsResponse {
+      try await client.getAppRankings(
+        category: category, subcategory: subcategory, sort: sort, startDate: startDate,
+        endDate: endDate, limit: limit, offset: offset, options: options)
+    }
+
+    public func sessionCost(
+      appSlug: String? = nil, model: String? = nil, turnRange: String? = nil,
+      limit: Int? = nil, offset: Int? = nil, options: RequestOptions? = nil
+    ) async throws -> SessionCostResponse {
+      try await client.getSessionCost(
+        appSlug: appSlug, model: model, turnRange: turnRange, limit: limit, offset: offset,
+        options: options)
+    }
 
     public func rankingsDaily(
       startDate: String? = nil,

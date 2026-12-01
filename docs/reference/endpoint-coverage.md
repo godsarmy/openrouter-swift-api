@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 100 |
-| Current-spec operations not implemented | 46 |
+| Current-spec operations implemented by the SDK | 102 |
+| Current-spec operations not implemented | 44 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -357,8 +357,8 @@ availability, and server override before implementing it.
 | [ ] | GET | `/containers/{container_id}/files` | `listContainerFiles` |
 | [ ] | GET | `/containers/{container_id}/files/{file_id}` | `getContainerFile` |
 | [ ] | GET | `/containers/{container_id}/files/{file_id}/content` | `downloadContainerFileContent` |
-| [ ] | GET | `/datasets/app-rankings` | `getAppRankings` |
-| [ ] | GET | `/datasets/session-cost` | `getSessionCost` |
+| [x] | GET | `/datasets/app-rankings` | `getAppRankings`; alias `client.datasets.appRankings`; [usage and attribution](../guides/resources.md#app-rankings) |
+| [x] | GET | `/datasets/session-cost` | `getSessionCost`; alias `client.datasets.sessionCost`; [usage and attribution](../guides/resources.md#session-costs) |
 | [x] | GET | `/external-users` | `listExternalUsers`; alias: `client.externalUsers.list` |
 | [x] | GET | `/external-users/{user}` | `getExternalUser`; alias: `client.externalUsers.get` |
 | [ ] | GET | `/oauth/jwks` | `listOauthJwks` |

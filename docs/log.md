@@ -2,6 +2,10 @@
 
 ## 2026-11-30
 
+- Added session cost usage and attribution guidance. The SDK covers 102 of 146 operations in the October 31 inventory.
+
+- Added app rankings usage and attribution guidance. The SDK covers 101 of 146 operations in the October 31 inventory.
+
 - Added task classification examples and attribution guidance. The SDK covers 100 of the 146 operations in the October 31 inventory.
 
 - Added the benchmark query and attribution guide. The SDK covers 99 of the 146 operations in the October 31 inventory.

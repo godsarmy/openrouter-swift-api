@@ -59,6 +59,57 @@ Credits and activity require a management API key.
 Dedicated image-model and provider-capability discovery is documented in
 [Media APIs](media.md#image-model-discovery), separately from generic model discovery.
 
+## App rankings
+
+Use any valid OpenRouter API key to query public app rankings for an inclusive
+UTC date window. Omit dates to use the server's default window ending on the
+most recent completed UTC day. Read the resolved dates from `response.meta`.
+
+```swift
+let response = try await client.datasets.appRankings(
+  category: "coding", subcategory: "cli-agent", sort: "trending",
+  limit: 25, offset: 0)
+
+for app in response.data {
+  print(app.rank, app.appName, app.totalTokens)
+}
+```
+
+The same API is available as `client.getAppRankings()`. The default
+`popular` sort ranks by total token volume. The `trending` sort ranks by
+growth over the average of the three preceding equal-length windows and may
+return fewer rows than requested. Ranks are relative to the filtered list and
+remain absolute across pages. Token totals are decimal strings to preserve
+precision. Tokenizers vary by provider.
+
+The dataset uses CC BY 4.0. When quoting or republishing it, credit OpenRouter
+(openrouter.ai/apps) and include the timestamp from `response.meta.asOf`.
+[OpenRouter OpenAPI specification](https://openrouter.ai/openapi.json)
+
+## Session costs
+
+Use any valid OpenRouter API key to read the weekly refreshed median USD
+spend per sampled session for published harnesses.
+
+```swift
+let response = try await client.datasets.sessionCost(
+  model: "example/example-model", turnRange: "10-49-turns", limit: 25)
+
+for row in response.data {
+  print(row.appName, row.modelPermaslug, row.medianSessionCostUSD)
+}
+```
+
+The same call is available as `client.getSessionCost()`. Filter by `appSlug`
+to select a single harness, or omit it to compare harnesses at a fixed model.
+Use `limit` and `offset` to request a page. Each row is aggregated within one
+harness and contains no individual sessions. The sample window is available
+through `response.meta.windowDays` and `response.meta.windowEndDate`. Both
+values are nil when there is no published snapshot.
+
+The dataset uses CC BY 4.0. Credit OpenRouter when reusing or republishing it.
+[OpenRouter OpenAPI specification](https://openrouter.ai/openapi.json)
+
 ## Task classification market share
 
 Query the trailing seven-day snapshot with any valid OpenRouter API key.

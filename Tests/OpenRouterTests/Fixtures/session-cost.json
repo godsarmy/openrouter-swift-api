@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "app_slug": "hermes-agent",
+      "app_name": "Hermes Agent",
+      "model_permaslug": "example/example-model",
+      "turn_range": "10-49-turns",
+      "median_session_cost_usd": 1.74
+    }
+  ],
+  "meta": {
+    "as_of": "2026-05-12T02:00:00Z",
+    "version": "v1",
+    "window_days": 30,
+    "window_end_date": "2026-05-11"
+  }
+}

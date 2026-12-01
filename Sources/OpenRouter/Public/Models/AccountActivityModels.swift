@@ -180,6 +180,29 @@ public struct RankingsDailyMeta: Codable, Sendable, Equatable {
   }
 }
 
+public struct AppRankingsResponse: Codable, Sendable, Equatable {
+  public let data: [AppRankingsItem]
+  public let meta: RankingsDailyMeta
+}
+
+public struct AppRankingsItem: Codable, Sendable, Equatable {
+  /// Absolute one-based rank in the filtered results, including any page offset.
+  public let rank: Int
+  public let appID: Int64
+  public let appName: String
+  /// Exact decimal count of prompt and completion tokens combined.
+  public let totalTokens: String
+  public let totalRequests: Int64
+
+  enum CodingKeys: String, CodingKey {
+    case rank
+    case appID = "app_id"
+    case appName = "app_name"
+    case totalTokens = "total_tokens"
+    case totalRequests = "total_requests"
+  }
+}
+
 public struct CreditsResponse: Codable, Sendable, Equatable {
   public var data: Credits?
   public var totalCredits: Double?

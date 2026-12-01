@@ -59,8 +59,8 @@ These groups are implemented in Zig and absent from Swift at the review baseline
 BYOK, guardrails, observability destinations, presets, external-user management,
 and organization settings are implemented. The server-tool catalog and analytics
 meta/query are implemented, along with the unified benchmark catalog and task
-classification market shares.
-Continue with app rankings before expanding pagination convenience APIs.
+classification market shares. Public app rankings and session costs are also implemented.
+Continue with generation feedback before expanding pagination convenience APIs.
 
 - [x] **BYOK (5 operations):** list/create at `/byok`; get/update/delete at
   `/byok/{id}`. Reference: `Zig: src/byok.zig`, `ByokResource` in `src/client.zig`.
@@ -122,9 +122,15 @@ milestones rather than one large port.
 - [x] **Task classifications:** GET `/classifications/task` with the optional
   seven-day window, typed market shares, and attribution guidance. Reviewed the
   November 30 OpenAPI schema and verified the wire behavior with offline fixtures.
-- [ ] **Remaining data and discovery:** app rankings, session costs, and
-  generation feedback. Reference: `Zig: src/datasets.zig`, `src/generation.zig`.
-  Retain attribution requirements and feedback retry cautions.
+- [x] **App rankings:** GET `/datasets/app-rankings` with date, category, sort,
+  and offset filters, exact token counts, and attribution guidance. Reviewed the
+  November 30 OpenAPI schema and verified wire behavior with offline fixtures.
+- [x] **Session costs:** GET `/datasets/session-cost` with harness, model, turn
+  range, and offset filters, typed median USD costs, and nullable snapshot
+  metadata. Reviewed the November 30 OpenAPI schema and verified wire behavior
+  with offline fixtures.
+- [ ] **Remaining data and discovery:** generation feedback. Reference:
+  `Zig: src/generation.zig`. Retain feedback retry cautions.
 - [ ] **Private endpoints:** list/get/create/update/delete, activate, disable,
   enable, validate, and pricing update. Preserve entitlement requirements,
   decimal-string pricing, and partial-failure draft data.

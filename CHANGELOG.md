@@ -6,6 +6,10 @@ This project follows semantic versioning once public releases are tagged.
 
 ## Unreleased
 
+- Added aggregate session costs with harness, model, turn-range, and pagination filters and typed snapshot metadata.
+
+- Added public app rankings with date, category, sort, and pagination filters and exact token totals.
+
 - Added task classification market shares with a typed seven-day window, macro-category totals, and top models per task.
 
 - Added the unified benchmark catalog with typed results for Artificial Analysis, Design Arena, and OpenRouter evaluations and search benchmarks.
