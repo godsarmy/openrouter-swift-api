@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-11-30
+
+- Added the benchmark query and attribution guide. The SDK covers 99 of the 146 operations in the October 31 inventory.
+
 ## 2026-11-04
 
 - **Update**: Added management-key analytics meta/query guidance, classifier grouping and filtering, dynamic rows, server defaults, and truncation/warning handling. Coverage on the dated inventory is now 98/146; benchmarks are the next data/discovery milestone.

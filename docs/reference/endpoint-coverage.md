@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 98 |
-| Current-spec operations not implemented | 48 |
+| Current-spec operations implemented by the SDK | 99 |
+| Current-spec operations not implemented | 47 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -352,7 +352,7 @@ availability, and server override before implementing it.
 | [ ] | DELETE | `/vault/secrets/{name}` | `deleteVaultSecret` |
 | [x] | DELETE | `/workspaces/{workspace_ref}/budgets/{interval}` | `deleteWorkspaceBudget`; alias: `client.workspaces.deleteBudget` |
 | [x] | GET | `/analytics/meta` | `getAnalyticsMeta`; alias: `client.analytics.getMeta` |
-| [ ] | GET | `/benchmarks` | `getBenchmarks` |
+| [x] | GET | `/benchmarks` | `getBenchmarks`; alias `client.benchmarks.list`; [benchmark guide](../guides/benchmarks.md) |
 | [ ] | GET | `/classifications/task` | `getTaskClassifications` |
 | [ ] | GET | `/containers/{container_id}/files` | `listContainerFiles` |
 | [ ] | GET | `/containers/{container_id}/files/{file_id}` | `getContainerFile` |

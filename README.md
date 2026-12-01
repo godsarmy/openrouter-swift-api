@@ -69,7 +69,8 @@ baseline. BYOK, [guardrails](docs/guides/guardrails.md),
 [Organization settings](docs/guides/resources.md#organization-settings) are also supported.
 The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Analytics meta/query](docs/guides/analytics.md) is implemented.
-**Next: benchmarks in the data/discovery APIs**.
+[Benchmark results](docs/guides/benchmarks.md) are available through the unified catalog.
+**Next in data and discovery is task classifications.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

@@ -1,0 +1,86 @@
+{
+  "data": [
+    {
+      "agentic_index": null,
+      "coding_index": null,
+      "cyber_index": 36.4,
+      "decision_index": 75.7,
+      "display_name": "GPT-4o",
+      "economics_index": 57.2,
+      "engineering_index": 60.4,
+      "finance_and_accounting_index": 58.1,
+      "healthcare_and_medical_index": 56.9,
+      "intelligence_index": 71.4,
+      "legal_index": 52.3,
+      "model_permaslug": "openai/gpt-4o",
+      "multilingual_index": 0.82,
+      "openness_index": 33.3,
+      "pricing": {
+        "completion": "0.00001",
+        "prompt": "0.0000025"
+      },
+      "source": "artificial-analysis",
+      "strategy_and_ops_index": 61.7
+    },
+    {
+      "arena": "models",
+      "avg_generation_time_ms": 3200,
+      "category": "codecategories",
+      "display_name": "Claude Sonnet 4",
+      "elo": 1423,
+      "model_permaslug": "anthropic/claude-sonnet-4",
+      "pricing": {
+        "completion": "0.000015",
+        "prompt": "0.000003"
+      },
+      "source": "design-arena",
+      "tournament_stats": {
+        "first_place": 12,
+        "fourth_place": 2,
+        "second_place": 8,
+        "third_place": 5,
+        "total": 27
+      },
+      "win_rate": 72
+    },
+    {
+      "accuracy": 0.72,
+      "accuracy_stddev": 0.03,
+      "avg_cost_per_task": 0.002,
+      "benchmark_type": "gpqa_diamond",
+      "display_name": "GPT-4o",
+      "last_run_timestamp": "2026-06-03T12:00:00Z",
+      "model_permaslug": "openai/gpt-4o",
+      "source": "openrouter",
+      "total_tasks": 300
+    },
+    {
+      "source": "openrouter",
+      "benchmark_type": "search_widesearch",
+      "model_permaslug": "example/search",
+      "display_name": "Search Model",
+      "primary_metric": "f1_by_item",
+      "primary_score": 0.72,
+      "total_tasks": 100,
+      "avg_cost_per_task": null,
+      "avg_latency_per_task_ms": 1250.5,
+      "search_engine": "exa",
+      "search_surface": "server-tool",
+      "last_run_timestamp": "2026-07-28T13:38:18Z",
+      "run_config": {
+        "max_agent_turns": 25,
+        "reasoning_effort": "high",
+        "temperature": null
+      }
+    }
+  ],
+  "meta": {
+    "as_of": "2026-11-30T00:00:00Z",
+    "citation": null,
+    "model_count": 3,
+    "source": null,
+    "source_url": null,
+    "task_type": null,
+    "version": "v1"
+  }
+}

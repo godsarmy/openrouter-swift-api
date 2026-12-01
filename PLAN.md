@@ -58,8 +58,8 @@ their appropriate family files; endpoint coverage targets below are unchanged.
 These groups are implemented in Zig and absent from Swift at the review baseline.
 BYOK, guardrails, observability destinations, presets, external-user management,
 and organization settings are implemented. The server-tool catalog and analytics
-meta/query are implemented. **Next: benchmarks in the data/discovery APIs**, ahead
-of expanding pagination convenience APIs.
+meta/query are implemented, as is the unified benchmark catalog. Continue with
+task classifications before expanding pagination convenience APIs.
 
 - [x] **BYOK (5 operations):** list/create at `/byok`; get/update/delete at
   `/byok/{id}`. Reference: `Zig: src/byok.zig`, `ByokResource` in `src/client.zig`.
@@ -114,10 +114,13 @@ milestones rather than one large port.
   typed query and metadata models, classifier options, dynamic rows, and offline fixtures.
   Focused November 4 schema review; live management-key access and cross-SDK field
   parity remain unverified. See [analytics guide](docs/guides/analytics.md).
-- [ ] **Remaining data and discovery:** benchmarks, task
-  classifications, app rankings, session costs, and
-  generation feedback. Reference: `Zig: src/analytics.zig`, `src/benchmarks.zig`,
-  `src/classifications.zig`, `src/datasets.zig`, `src/tools.zig`,
+- [x] **Benchmarks:** GET `/benchmarks` with all documented filters, four typed
+  result variants, and source attribution metadata. Reviewed the endpoint schema
+  on November 30 and verified with offline fixtures. Live behavior and Zig field
+  parity remain unverified. See [benchmark results](docs/guides/benchmarks.md).
+- [ ] **Remaining data and discovery:** task classifications, app rankings,
+  session costs, and generation feedback. Reference: `Zig: src/classifications.zig`,
+  `src/datasets.zig`,
   `src/generation.zig`. Retain attribution requirements and feedback retry cautions.
 - [ ] **Private endpoints:** list/get/create/update/delete, activate, disable,
   enable, validate, and pricing update. Preserve entitlement requirements,
