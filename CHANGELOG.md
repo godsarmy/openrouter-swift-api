@@ -6,6 +6,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ## Unreleased
 
+- Added task classification market shares with a typed seven-day window, macro-category totals, and top models per task.
+
 - Added the unified benchmark catalog with typed results for Artificial Analysis, Design Arena, and OpenRouter evaluations and search benchmarks.
 
 - Extracted the legacy API model bundle into 18 domain files in the same module, preserving all 142 declarations, public names, defaults, Codable behavior, and private helper access. Existing domain model files remain unchanged.

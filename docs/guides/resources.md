@@ -59,6 +59,27 @@ Credits and activity require a management API key.
 Dedicated image-model and provider-capability discovery is documented in
 [Media APIs](media.md#image-model-discovery), separately from generic model discovery.
 
+## Task classification market share
+
+Query the trailing seven-day snapshot with any valid OpenRouter API key.
+
+```swift
+let response = try await client.classifications.getTaskClassifications(window: .sevenDays)
+for task in response.data.classifications {
+  print(task.displayName, task.usageShare, task.tokenShare)
+}
+```
+
+The same call is available as `client.getTaskClassifications()`. Omitting the
+window uses the server default of seven days. The response contains per-task
+shares, macro-category totals, and top models within each task. Shares are
+fractions of classified sampled traffic and exclude the unclassified bucket.
+Model shares use the task's sampled traffic as their denominator.
+
+When republishing or quoting the data, credit OpenRouter (openrouter.ai/rankings)
+and include the UTC snapshot date from `response.data.asOf`.
+[OpenRouter OpenAPI specification](https://openrouter.ai/openapi.json)
+
 ## BYOK provider credentials
 
 Use a client configured with a **management API key**. Read operations return

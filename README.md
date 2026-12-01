@@ -70,7 +70,8 @@ baseline. BYOK, [guardrails](docs/guides/guardrails.md),
 The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Analytics meta/query](docs/guides/analytics.md) is implemented.
 [Benchmark results](docs/guides/benchmarks.md) are available through the unified catalog.
-**Next in data and discovery is task classifications.**
+[Task classification market share](docs/guides/resources.md#task-classification-market-share) is available.
+**Next in data and discovery is app rankings.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 
