@@ -53,6 +53,17 @@ struct HTTPTransport: @unchecked Sendable {
     return try decodeResponse(data: data, response: response, responseType: responseType)
   }
 
+  func post<Response: Decodable>(
+    path: HTTPPath,
+    responseType: Response.Type,
+    options: RequestOptions? = nil
+  ) async throws -> Response {
+    let request = try buildBodylessRequest(method: "POST", path: path, options: options)
+    log(.init(message: "request", method: "POST", path: redactedPath(from: request)))
+    let (data, response) = try await execute(request: request, options: options)
+    return try decodeResponse(data: data, response: response, responseType: responseType)
+  }
+
   func postData<Request: Encodable>(
     path: String,
     requestBody: Request,
@@ -96,14 +107,15 @@ struct HTTPTransport: @unchecked Sendable {
     responseType: Response.Type,
     options: RequestOptions? = nil
   ) async throws -> Response {
-    let request = try buildDeleteRequest(path: path, queryItems: queryItems, options: options)
+    let request = try buildBodylessRequest(
+      method: "DELETE", path: path, queryItems: queryItems, options: options)
     log(.init(message: "request", method: "DELETE", path: redactedPath(from: request)))
     let (data, response) = try await execute(request: request, options: options)
     return try decodeResponse(data: data, response: response, responseType: responseType)
   }
 
   func deleteNoContent(path: HTTPPath, options: RequestOptions? = nil) async throws {
-    let request = try buildDeleteRequest(path: path, options: options)
+    let request = try buildBodylessRequest(method: "DELETE", path: path, options: options)
     log(.init(message: "request", method: "DELETE", path: redactedPath(from: request)))
     let (data, response) = try await execute(request: request, options: options)
     guard let http = response as? HTTPURLResponse else {
@@ -330,7 +342,8 @@ struct HTTPTransport: @unchecked Sendable {
     return request
   }
 
-  func buildDeleteRequest(
+  private func buildBodylessRequest(
+    method: String,
     path: HTTPPath,
     queryItems: [URLQueryItem] = [],
     options: RequestOptions? = nil
@@ -361,7 +374,7 @@ struct HTTPTransport: @unchecked Sendable {
     }
 
     var request = URLRequest(url: url)
-    request.httpMethod = "DELETE"
+    request.httpMethod = method
     request.timeoutInterval = options?.timeout ?? configuration.timeout
     request.setValue("application/json", forHTTPHeaderField: "Accept")
     request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")

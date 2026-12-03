@@ -6,6 +6,10 @@ This project follows semantic versioning once public releases are tagged.
 
 ## Unreleased
 
+### Added
+
+- Management-key private endpoints lifecycle with decimal-string pricing, partial updates, and typed draft recovery after failed activation.
+
 ## 0.7.0 - 2026-12-01
 
 ### Added

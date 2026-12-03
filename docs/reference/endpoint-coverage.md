@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 103 |
-| Current-spec operations not implemented | 43 |
+| Current-spec operations implemented by the SDK | 112 |
+| Current-spec operations not implemented | 34 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -346,7 +346,7 @@ availability, and server override before implementing it.
 | Status | Method | Path | Upstream operation ID |
 |---|---|---|---|
 | [x] | DELETE | `/external-users/{user}` | `deleteExternalUser`; alias: `client.externalUsers.delete`; HTTP 204 soft deactivation |
-| [ ] | DELETE | `/private-endpoints/{id}` | `deletePrivateEndpoint` |
+| [x] | DELETE | `/private-endpoints/{id}` | `deletePrivateEndpoint`; alias: `client.privateEndpoints.delete` |
 | [ ] | DELETE | `/scim/group-mappings/{id}` | `deleteScimGroupMapping` |
 | [ ] | DELETE | `/vault/interns/{internId}/secrets/{name}` | `deleteInternVaultSecret` |
 | [ ] | DELETE | `/vault/secrets/{name}` | `deleteVaultSecret` |
@@ -367,8 +367,8 @@ availability, and server override before implementing it.
 | [x] | GET | `/presets/{slug}` | `getPreset`; alias: `client.presets.get` |
 | [x] | GET | `/presets/{slug}/versions` | `listPresetVersions`; alias: `client.presets.listVersions` |
 | [x] | GET | `/presets/{slug}/versions/{version}` | `getPresetVersion`; alias: `client.presets.getVersion` |
-| [ ] | GET | `/private-endpoints` | `listPrivateEndpoints` |
-| [ ] | GET | `/private-endpoints/{id}` | `getPrivateEndpoint` |
+| [x] | GET | `/private-endpoints` | `listPrivateEndpoints`; alias: `client.privateEndpoints.list` |
+| [x] | GET | `/private-endpoints/{id}` | `getPrivateEndpoint`; alias: `client.privateEndpoints.get` |
 | [ ] | GET | `/scim/group-mappings` | `listScimGroupMappings` |
 | [ ] | GET | `/scim/group-mappings/{id}` | `getScimGroupMapping` |
 | [ ] | GET | `/scim/groups` | `listScimGroups` |
@@ -384,7 +384,7 @@ availability, and server override before implementing it.
 | [x] | GET | `/workspaces/{id}/members` | `listWorkspaceMembers`; alias: `client.workspaces.listMembers` |
 | [x] | PATCH | `/external-users/{user}` | `updateExternalUser`; alias: `client.externalUsers.update` |
 | [x] | PATCH | `/organization/settings` | `updateOrganizationSettings`; alias: `client.organization.updateSettings` |
-| [ ] | PATCH | `/private-endpoints/{id}` | `updatePrivateEndpoint` |
+| [x] | PATCH | `/private-endpoints/{id}` | `updatePrivateEndpoint`; alias: `client.privateEndpoints.update` |
 | [ ] | PATCH | `/scim/group-mappings/{id}` | `updateScimGroupMapping` |
 | [x] | POST | `/analytics/query` | `queryAnalytics`; alias: `client.analytics.query` |
 | [ ] | POST | `/api/alpha/decisions` | `createApiAlphaDecisions` |
@@ -393,11 +393,11 @@ availability, and server override before implementing it.
 | [x] | POST | `/external-users` | `createExternalUser`; alias: `client.externalUsers.create` |
 | [x] | POST | `/generation/feedback` | `submitGenerationFeedback`; alias `client.generations.submitFeedback`; [usage and retries](../guides/resources.md#generation-feedback) |
 | [ ] | POST | `/oauth/token` | `createOauthToken` |
-| [ ] | POST | `/private-endpoints` | `createPrivateEndpoint` |
-| [ ] | POST | `/private-endpoints/{id}/activate` | `activatePrivateEndpoint` |
-| [ ] | POST | `/private-endpoints/{id}/disable` | `disablePrivateEndpoint` |
-| [ ] | POST | `/private-endpoints/{id}/enable` | `enablePrivateEndpoint` |
-| [ ] | POST | `/private-endpoints/{id}/validate` | `validatePrivateEndpoint` |
+| [x] | POST | `/private-endpoints` | `createPrivateEndpoint`; alias: `client.privateEndpoints.create` |
+| [x] | POST | `/private-endpoints/{id}/activate` | `activatePrivateEndpoint`; alias: `client.privateEndpoints.activate` |
+| [x] | POST | `/private-endpoints/{id}/disable` | `disablePrivateEndpoint`; alias: `client.privateEndpoints.disable` |
+| [x] | POST | `/private-endpoints/{id}/enable` | `enablePrivateEndpoint`; alias: `client.privateEndpoints.enable` |
+| [x] | POST | `/private-endpoints/{id}/validate` | `validatePrivateEndpoint`; alias: `client.privateEndpoints.validate` |
 | [ ] | POST | `/scim/group-mappings` | `createScimGroupMapping` |
 | [ ] | POST | `/scim/sync-jobs` | `createScimSyncJob` |
 | [ ] | POST | `/systemone` | `createSystemone` |
@@ -428,6 +428,7 @@ availability, and server override before implementing it.
 
 - Analytics meta/query use a focused November 4 contract review, including classifier options and unset-bucket filtering; see [analytics queries](../guides/analytics.md). Management-key access was not tested live.
 
+- Private endpoints follow the December 1 contract review. The Swift pricing helper uses `PATCH /private-endpoints/{id}`. The dated standalone PUT pricing and parameter routes remain unchecked. See [private endpoints](../guides/resources.md#private-endpoints).
 - Server-tool list/get use a focused November 4 contract review, including engine pricing, schemas, API-format filtering, and native models; see [server-tool catalog](../guides/server-tools.md). The full inventory above remains dated October 31.
 
 - External-user lifecycle support uses the dated snapshot above, reviewed on November 3; no newly retrieved snapshot was validated. See [external-user registrations](../guides/external-users.md) for ID constraints, inactive filtering, reactivation, and no-content deletion.

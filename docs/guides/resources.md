@@ -108,6 +108,50 @@ The dataset uses CC BY 4.0. When quoting or republishing it, credit OpenRouter
 (openrouter.ai/apps) and include the timestamp from `response.meta.asOf`.
 [OpenRouter OpenAPI specification](https://openrouter.ai/openapi.json)
 
+## Private endpoints
+
+Use an organization management key with the Private Endpoints Enterprise add-on.
+OpenRouter requires a full organization read/write management key for
+create-and-activate and requests that set an explicit upstream URL. Validation
+sends a live request through the provider's BYOK credential in the selected
+workspace.
+
+```swift
+let request = CreatePrivateEndpointRequest(
+  modelPermaslug: "openai/gpt-4o-2024-08-06",
+  providerSlug: "openai",
+  upstreamModelID: "gpt-4o-2024-08-06",
+  baseURL: "https://api.openai.com/v1",
+  pricing: .init(prompt: "0.0000025", completion: "0.00001"),
+  activate: .init(workspaceID: workspaceID)
+)
+
+do {
+  let response = try await client.privateEndpoints.create(
+    request, options: .init(extraHeaders: ["Idempotency-Key": stableCreateKey]))
+  print(response.data.id)
+} catch let error as OpenRouterError {
+  guard let failure = error.privateEndpointValidationFailure else { throw error }
+  // Keep the ID so you can update and validate the existing draft.
+  print(failure.endpoint.id)
+}
+```
+
+Reuse the same idempotency key and unchanged request when retrying a create.
+A failed create-and-activate can retain the draft even though the API returns
+HTTP 422. The error exposes the draft and any validation checks returned by the
+server. For a separate validation call, inspect `response.data.passed` before
+activating. Failed checks can arrive with HTTP 200.
+
+Use `update` for partial changes. Nullable fields default to `.unchanged` and
+accept `.value(...)` or `.null`. Use `updatePricing` to replace the pricing
+schedule through the current PATCH route. Rates are decimal strings in USD
+per token.
+
+Disabling pauses routing and enabling resumes it. Deleting removes the endpoint
+from routing. Pass `draftOnly: true` to delete only if the endpoint is still
+a draft.
+
 ## Session costs
 
 Use any valid OpenRouter API key to read the weekly refreshed median USD

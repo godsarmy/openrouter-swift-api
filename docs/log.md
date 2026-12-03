@@ -2,6 +2,8 @@
 
 ## 2026-12-01
 
+- Added private endpoint lifecycle, pricing, and draft recovery guidance. The Swift SDK covers 112 of 146 operations in the October 31 inventory.
+
 - Updated the testing guide to record the Xcode toolchain used in macOS CI.
 
 ## 2026-11-30

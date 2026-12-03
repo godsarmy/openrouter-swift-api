@@ -49,17 +49,17 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Private endpoints are next.
+for completed work. The Swift private endpoints lifecycle is implemented. SCIM is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
 encoding, omission and null handling, and API errors. Keep secrets out of
 diagnostics and document destructive operations and retry behavior.
 
-- [ ] **Private endpoints:** list/get/create/update/delete, activate, disable,
-  enable, validate, and pricing update. Preserve entitlement requirements,
-  decimal-string pricing, and partial-failure draft data.
-  Reference: `Zig: src/private_endpoints.zig`.
+- [x] **Private endpoints:** CRUD, activate, disable, enable, validate, and pricing
+  updates. Swift follows the current OpenAPI PATCH contract for pricing and uses
+  the typed HTTP 422 draft data for recovery.
+  [Usage and retry guidance](docs/guides/resources.md#private-endpoints).
 - [ ] **SCIM:** group listing, mapping CRUD/list, and sync-job create/get.
   Preserve explicit membership-retention choices and asynchronous job semantics.
   Reference: `Zig: src/scim.zig`.

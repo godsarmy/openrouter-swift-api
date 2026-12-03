@@ -74,7 +74,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Public app rankings](docs/guides/resources.md#app-rankings) are available.
 [Session costs](docs/guides/resources.md#session-costs) are available.
 [Generation feedback](docs/guides/resources.md#generation-feedback) is available.
-**Next in endpoint parity is private endpoints.**
+[Private endpoints](docs/guides/resources.md#private-endpoints) are supported.
+**Next in endpoint parity is SCIM.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 
