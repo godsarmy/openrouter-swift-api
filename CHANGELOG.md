@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Enterprise SCIM group listing, workspace mapping management with explicit membership retention, and asynchronous directory sync jobs.
+
 - Management-key private endpoints lifecycle with decimal-string pricing, partial updates, and typed draft recovery after failed activation.
 
 ## 0.7.0 - 2026-12-01

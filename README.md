@@ -75,7 +75,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Session costs](docs/guides/resources.md#session-costs) are available.
 [Generation feedback](docs/guides/resources.md#generation-feedback) is available.
 [Private endpoints](docs/guides/resources.md#private-endpoints) are supported.
-**Next in endpoint parity is SCIM.**
+[SCIM workspace mappings and sync jobs](docs/guides/resources.md#scim) are supported.
+**Next in endpoint parity is container files.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

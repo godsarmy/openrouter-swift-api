@@ -49,7 +49,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. The Swift private endpoints lifecycle is implemented. SCIM is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files are next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -60,9 +60,10 @@ diagnostics and document destructive operations and retry behavior.
   updates. Swift follows the current OpenAPI PATCH contract for pricing and uses
   the typed HTTP 422 draft data for recovery.
   [Usage and retry guidance](docs/guides/resources.md#private-endpoints).
-- [ ] **SCIM:** group listing, mapping CRUD/list, and sync-job create/get.
-  Preserve explicit membership-retention choices and asynchronous job semantics.
-  Reference: `Zig: src/scim.zig`.
+- [x] **SCIM:** group listing, workspace mapping CRUD/list, and sync-job create/get.
+  [Usage and membership retention](docs/guides/resources.md#scim).
+- [ ] **Additional SCIM APIs:** evaluate organization role mappings and SCIM
+  guardrail assignments after the remaining scheduled endpoint families.
 - [ ] **Container files:** list/get/content/promote; preserve cursor behavior,
   buffered binary responses, and quota-affecting promotion semantics.
   Reference: `Zig: src/containers.zig`.

@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 112 |
-| Current-spec operations not implemented | 34 |
+| Current-spec operations implemented by the SDK | 120 |
+| Current-spec operations not implemented | 26 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -347,7 +347,7 @@ availability, and server override before implementing it.
 |---|---|---|---|
 | [x] | DELETE | `/external-users/{user}` | `deleteExternalUser`; alias: `client.externalUsers.delete`; HTTP 204 soft deactivation |
 | [x] | DELETE | `/private-endpoints/{id}` | `deletePrivateEndpoint`; alias: `client.privateEndpoints.delete` |
-| [ ] | DELETE | `/scim/group-mappings/{id}` | `deleteScimGroupMapping` |
+| [x] | DELETE | `/scim/group-mappings/{id}` | `deleteSCIMGroupMapping`; alias: `client.scim.deleteGroupMapping` |
 | [ ] | DELETE | `/vault/interns/{internId}/secrets/{name}` | `deleteInternVaultSecret` |
 | [ ] | DELETE | `/vault/secrets/{name}` | `deleteVaultSecret` |
 | [x] | DELETE | `/workspaces/{workspace_ref}/budgets/{interval}` | `deleteWorkspaceBudget`; alias: `client.workspaces.deleteBudget` |
@@ -369,10 +369,10 @@ availability, and server override before implementing it.
 | [x] | GET | `/presets/{slug}/versions/{version}` | `getPresetVersion`; alias: `client.presets.getVersion` |
 | [x] | GET | `/private-endpoints` | `listPrivateEndpoints`; alias: `client.privateEndpoints.list` |
 | [x] | GET | `/private-endpoints/{id}` | `getPrivateEndpoint`; alias: `client.privateEndpoints.get` |
-| [ ] | GET | `/scim/group-mappings` | `listScimGroupMappings` |
-| [ ] | GET | `/scim/group-mappings/{id}` | `getScimGroupMapping` |
-| [ ] | GET | `/scim/groups` | `listScimGroups` |
-| [ ] | GET | `/scim/sync-jobs/{id}` | `getScimSyncJob` |
+| [x] | GET | `/scim/group-mappings` | `listSCIMGroupMappings`; alias: `client.scim.listGroupMappings` |
+| [x] | GET | `/scim/group-mappings/{id}` | `getSCIMGroupMapping`; alias: `client.scim.getGroupMapping` |
+| [x] | GET | `/scim/groups` | `listSCIMGroups`; alias: `client.scim.listGroups` |
+| [x] | GET | `/scim/sync-jobs/{id}` | `getSCIMSyncJob`; alias: `client.scim.getSyncJob` |
 | [x] | GET | `/tools` | `listTools`; alias: `client.tools.list` |
 | [x] | GET | `/tools/{name}` | `getTool`; alias: `client.tools.get` |
 | [ ] | GET | `/vault/interns/{internId}/connections` | `listInternConnections` |
@@ -385,7 +385,7 @@ availability, and server override before implementing it.
 | [x] | PATCH | `/external-users/{user}` | `updateExternalUser`; alias: `client.externalUsers.update` |
 | [x] | PATCH | `/organization/settings` | `updateOrganizationSettings`; alias: `client.organization.updateSettings` |
 | [x] | PATCH | `/private-endpoints/{id}` | `updatePrivateEndpoint`; alias: `client.privateEndpoints.update` |
-| [ ] | PATCH | `/scim/group-mappings/{id}` | `updateScimGroupMapping` |
+| [x] | PATCH | `/scim/group-mappings/{id}` | `updateSCIMGroupMapping`; alias: `client.scim.updateGroupMapping` |
 | [x] | POST | `/analytics/query` | `queryAnalytics`; alias: `client.analytics.query` |
 | [ ] | POST | `/api/alpha/decisions` | `createApiAlphaDecisions` |
 | [ ] | POST | `/containers/{container_id}/files/{file_id}/promote` | `promoteContainerFile` |
@@ -398,8 +398,8 @@ availability, and server override before implementing it.
 | [x] | POST | `/private-endpoints/{id}/disable` | `disablePrivateEndpoint`; alias: `client.privateEndpoints.disable` |
 | [x] | POST | `/private-endpoints/{id}/enable` | `enablePrivateEndpoint`; alias: `client.privateEndpoints.enable` |
 | [x] | POST | `/private-endpoints/{id}/validate` | `validatePrivateEndpoint`; alias: `client.privateEndpoints.validate` |
-| [ ] | POST | `/scim/group-mappings` | `createScimGroupMapping` |
-| [ ] | POST | `/scim/sync-jobs` | `createScimSyncJob` |
+| [x] | POST | `/scim/group-mappings` | `createSCIMGroupMapping`; alias: `client.scim.createGroupMapping` |
+| [x] | POST | `/scim/sync-jobs` | `createSCIMSyncJob`; alias: `client.scim.createSyncJob` |
 | [ ] | POST | `/systemone` | `createSystemone` |
 | [ ] | POST | `/vault/interns/{internId}/secrets/copy` | `copyVaultSecretsToIntern` |
 | [ ] | PUT | `/private-endpoints/{id}/pricing` | `updatePrivateEndpointPricing` |
@@ -428,6 +428,7 @@ availability, and server override before implementing it.
 
 - Analytics meta/query use a focused November 4 contract review, including classifier options and unset-bucket filtering; see [analytics queries](../guides/analytics.md). Management-key access was not tested live.
 
+- SCIM group listing, workspace mappings, and sync jobs follow the December 4 contract review. See [SCIM](../guides/resources.md#scim).
 - Private endpoints follow the December 1 contract review. The Swift pricing helper uses `PATCH /private-endpoints/{id}`. The dated standalone PUT pricing and parameter routes remain unchecked. See [private endpoints](../guides/resources.md#private-endpoints).
 - Server-tool list/get use a focused November 4 contract review, including engine pricing, schemas, API-format filtering, and native models; see [server-tool catalog](../guides/server-tools.md). The full inventory above remains dated October 31.
 

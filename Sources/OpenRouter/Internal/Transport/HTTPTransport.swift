@@ -286,6 +286,9 @@ struct HTTPTransport: @unchecked Sendable {
     components.percentEncodedPath += "\(separator)\(encodedPath)"
     if !queryItems.isEmpty {
       components.queryItems = queryItems
+      // Form-style query parsers treat bare plus signs as spaces.
+      components.percentEncodedQuery = components.percentEncodedQuery?
+        .replacingOccurrences(of: "+", with: "%2B")
     }
     guard let url = components.url else {
       throw OpenRouterError.invalidURL(path.description)

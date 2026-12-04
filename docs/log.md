@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-04
+
+- Added SCIM workspace mapping and sync job guidance. The Swift SDK covers 120 of 146 operations in the October 31 inventory.
+
 ## 2026-12-01
 
 - Added private endpoint lifecycle, pricing, and draft recovery guidance. The Swift SDK covers 112 of 146 operations in the October 31 inventory.

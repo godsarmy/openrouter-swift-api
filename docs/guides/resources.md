@@ -152,6 +152,39 @@ Disabling pauses routing and enabling resumes it. Deleting removes the endpoint
 from routing. Pass `draftOnly: true` to delete only if the endpoint is still
 a draft.
 
+## SCIM
+
+Use an organization management key for an Enterprise organization with SCIM
+enabled. List directory groups and workspace mappings with `offset` and
+`limit`. The group list supports exact-match `displayName` and `externalID`
+filters. Both filters must match when supplied together. Read `totalCount` for
+the number of matching records.
+
+```swift
+let mapping = try await client.scim.createGroupMapping(
+  .init(scimGroupID: groupID, workspaceID: workspaceID, role: .member))
+
+let job = try await client.scim.createSyncJob()
+// Use the job ID to check progress in a subsequent request.
+let current = try await client.scim.getSyncJob(id: job.data.id)
+```
+
+Creating an existing mapping with the same role reapplies it to group members.
+The server returns HTTP 409 if the existing mapping has a different role. Use
+`updateGroupMapping` to change that role.
+
+Deleting a mapping requires an explicit `keepMembers` choice. Pass `false`
+to revoke SCIM-managed workspace memberships that no surviving mapping grants.
+Pass `true` to retain eligible members of an active group as manually managed.
+Surviving mappings still control memberships they grant. Stale SCIM
+memberships and memberships from soft-deleted groups can still be revoked.
+
+Sync creation returns HTTP 202 when the server accepts the job. Check
+`getSyncJob` until `status` is `succeeded` or `failed`. The job can be
+`queued` or `running` in the meantime. Inspect `errorMessage` even on success
+because it can identify optional work that failed after groups synchronized.
+Retain the returned job ID to check progress without requesting another sync.
+
 ## Session costs
 
 Use any valid OpenRouter API key to read the weekly refreshed median USD
