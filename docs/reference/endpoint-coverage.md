@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 120 |
-| Current-spec operations not implemented | 26 |
+| Current-spec operations implemented by the SDK | 124 |
+| Current-spec operations not implemented | 22 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -354,9 +354,9 @@ availability, and server override before implementing it.
 | [x] | GET | `/analytics/meta` | `getAnalyticsMeta`; alias: `client.analytics.getMeta` |
 | [x] | GET | `/benchmarks` | `getBenchmarks`; alias `client.benchmarks.list`; [benchmark guide](../guides/benchmarks.md) |
 | [x] | GET | `/classifications/task` | `getTaskClassifications`; alias `client.classifications.getTaskClassifications`; [usage and attribution](../guides/resources.md#task-classification-market-share) |
-| [ ] | GET | `/containers/{container_id}/files` | `listContainerFiles` |
-| [ ] | GET | `/containers/{container_id}/files/{file_id}` | `getContainerFile` |
-| [ ] | GET | `/containers/{container_id}/files/{file_id}/content` | `downloadContainerFileContent` |
+| [x] | GET | `/containers/{container_id}/files` | `listContainerFiles`; alias: `client.containers.files.list` |
+| [x] | GET | `/containers/{container_id}/files/{file_id}` | `getContainerFile`; alias: `client.containers.files.get` |
+| [x] | GET | `/containers/{container_id}/files/{file_id}/content` | `downloadContainerFileContent`; alias: `client.containers.files.content` |
 | [x] | GET | `/datasets/app-rankings` | `getAppRankings`; alias `client.datasets.appRankings`; [usage and attribution](../guides/resources.md#app-rankings) |
 | [x] | GET | `/datasets/session-cost` | `getSessionCost`; alias `client.datasets.sessionCost`; [usage and attribution](../guides/resources.md#session-costs) |
 | [x] | GET | `/external-users` | `listExternalUsers`; alias: `client.externalUsers.list` |
@@ -388,7 +388,7 @@ availability, and server override before implementing it.
 | [x] | PATCH | `/scim/group-mappings/{id}` | `updateSCIMGroupMapping`; alias: `client.scim.updateGroupMapping` |
 | [x] | POST | `/analytics/query` | `queryAnalytics`; alias: `client.analytics.query` |
 | [ ] | POST | `/api/alpha/decisions` | `createApiAlphaDecisions` |
-| [ ] | POST | `/containers/{container_id}/files/{file_id}/promote` | `promoteContainerFile` |
+| [x] | POST | `/containers/{container_id}/files/{file_id}/promote` | `promoteContainerFile`; alias: `client.containers.files.promote` |
 | [ ] | POST | `/credits/coinbase` | `createCoinbaseCharge` |
 | [x] | POST | `/external-users` | `createExternalUser`; alias: `client.externalUsers.create` |
 | [x] | POST | `/generation/feedback` | `submitGenerationFeedback`; alias `client.generations.submitFeedback`; [usage and retries](../guides/resources.md#generation-feedback) |
@@ -428,6 +428,7 @@ availability, and server override before implementing it.
 
 - Analytics meta/query use a focused November 4 contract review, including classifier options and unset-bucket filtering; see [analytics queries](../guides/analytics.md). Management-key access was not tested live.
 
+- Container files follow the December 4 contract review. See [cursor handling, binary downloads, and promotion](../guides/resources.md#container-files).
 - SCIM group listing, workspace mappings, and sync jobs follow the December 4 contract review. See [SCIM](../guides/resources.md#scim).
 - Private endpoints follow the December 1 contract review. The Swift pricing helper uses `PATCH /private-endpoints/{id}`. The dated standalone PUT pricing and parameter routes remain unchecked. See [private endpoints](../guides/resources.md#private-endpoints).
 - Server-tool list/get use a focused November 4 contract review, including engine pricing, schemas, API-format filtering, and native models; see [server-tool catalog](../guides/server-tools.md). The full inventory above remains dated October 31.

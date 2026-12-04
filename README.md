@@ -76,7 +76,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Generation feedback](docs/guides/resources.md#generation-feedback) is available.
 [Private endpoints](docs/guides/resources.md#private-endpoints) are supported.
 [SCIM workspace mappings and sync jobs](docs/guides/resources.md#scim) are supported.
-**Next in endpoint parity is container files.**
+[Container file listing, downloads, and promotion](docs/guides/resources.md#container-files) are supported.
+**Next in endpoint parity is Vault.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

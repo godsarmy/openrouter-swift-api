@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Added container file cursor, binary download, and durable storage guidance. The Swift SDK covers 124 of 146 operations in the October 31 inventory.
+
 - Added SCIM workspace mapping and sync job guidance. The Swift SDK covers 120 of 146 operations in the October 31 inventory.
 
 ## 2026-12-01

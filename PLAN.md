@@ -49,7 +49,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files are next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files are implemented, and Vault is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -64,9 +64,8 @@ diagnostics and document destructive operations and retry behavior.
   [Usage and membership retention](docs/guides/resources.md#scim).
 - [ ] **Additional SCIM APIs:** evaluate organization role mappings and SCIM
   guardrail assignments after the remaining scheduled endpoint families.
-- [ ] **Container files:** list/get/content/promote; preserve cursor behavior,
-  buffered binary responses, and quota-affecting promotion semantics.
-  Reference: `Zig: src/containers.zig`.
+- [x] **Container files:** list, metadata, buffered downloads, and promotion to
+  durable workspace storage. [Usage and pagination](docs/guides/resources.md#container-files).
 - [ ] **Vault:** workspace/intern secret metadata, put/delete, effective metadata,
   and secret copy. Preserve secret boundaries, workspace scope, and HTTP 204.
   Reference: `Zig: src/vault.zig`.

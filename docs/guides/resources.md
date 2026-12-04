@@ -537,6 +537,38 @@ IDs are encoded as one path segment; the server validates the documented ID patt
 handling. Existing `files.upload` still returns `FileMetadata` and does not expose
 provider-backed uploads.
 
+## Container files
+
+Use the canonical container ID returned by the bash or shell tool and an API
+key with access to that workspace. A restarted session returns a new container
+ID. List files in path order and use `get` to fetch metadata for an individual
+file ID.
+
+```swift
+let files = client.containers.files
+var after: String?
+repeat {
+  let page = try await files.list(containerID: containerID, after: after)
+  for file in page.data {
+    print(file.path)
+  }
+  after = page.hasMore ? page.lastID : nil
+} while after != nil
+
+let download = try await files.content(containerID: containerID, fileID: fileID)
+let durableFile = try await files.promote(containerID: containerID, fileID: fileID)
+```
+
+When `hasMore` is true, send the returned `lastID` as `after`. An empty
+page can still contain a resume cursor when the server reaches a scan boundary.
+The content call buffers raw bytes in memory and exposes the response content type.
+
+Promotion copies the file to durable workspace storage and counts against the
+workspace quota. The response contains a new Files API ID that you can use with
+`client.files.content(id:)`. Promotion has no automatic retries by default.
+An ambiguous failure can occur after the server copies the file, so check
+workspace storage before repeating the request.
+
 ## File deletion
 
 **Deletion is irreversible.** Verify the file identity, workspace, and provider,
