@@ -78,7 +78,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [SCIM workspace mappings and sync jobs](docs/guides/resources.md#scim) are supported.
 [Container file listing, downloads, and promotion](docs/guides/resources.md#container-files) are supported.
 [Vault secret management](docs/guides/resources.md#vault) is supported.
-**Next in endpoint parity is OAuth infrastructure.**
+[OAuth signing keys and workload identity token exchange](docs/guides/resources.md#oauth-workload-identity) are supported.
+**Next in endpoint parity is System One / alpha Decisions.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

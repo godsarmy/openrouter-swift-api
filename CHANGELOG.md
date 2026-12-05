@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Public OAuth signing keys and RFC 8693 workload identity token exchange.
+
 - Workspace and intern Vault secret management, including effective metadata and server-side secret copy.
 
 - Container file listing with resume cursors, metadata lookup, binary downloads, and promotion to durable workspace storage.

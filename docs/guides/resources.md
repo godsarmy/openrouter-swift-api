@@ -216,6 +216,30 @@ Delete operations require HTTP 204 on success. A repeated delete can return
 HTTP 404 after the first succeeds. Some legacy secrets appear in metadata lists
 but must be stored again through the API before they can be deleted or copied.
 
+## OAuth workload identity
+
+Configure an OpenRouter federation policy that trusts your identity provider.
+Supply the policy ID and an identity-provider JWT to exchange for a short-lived
+OpenRouter access token. If supplied, `scope` must match the policy's target key.
+Use the returned access token as a bearer credential and use `expiresIn` to
+track its lifetime in seconds.
+
+```swift
+let token = try await client.oauth.exchangeToken(
+  .init(subjectToken: identityProviderJWT, federationPolicyID: policyID,
+        scope: .inference))
+let scopedClient = OpenRouterClient(apiKey: token.accessToken)
+
+let signingKeys = try await client.oauth.jwks()
+```
+
+The exchange sends a form body. Both operations omit the configured API key
+and per-request Authorization headers. Use a session without a default
+Authorization header. `jwks()` fetches public key material for a verifier.
+The SDK leaves signature and claim verification to the caller. The subject and
+access tokens are redacted from diagnostic descriptions. Exchange errors keep
+the HTTP status and known OAuth error identifier while dropping response text.
+
 ## Session costs
 
 Use any valid OpenRouter API key to read the weekly refreshed median USD

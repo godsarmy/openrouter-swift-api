@@ -49,7 +49,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure is implemented. System One / alpha Decisions is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -68,9 +68,8 @@ diagnostics and document destructive operations and retry behavior.
   durable workspace storage. [Usage and pagination](docs/guides/resources.md#container-files).
 - [x] **Vault:** workspace and intern secret metadata, writes and deletes,
   effective metadata, and secret copy. [Usage and scope](docs/guides/resources.md#vault).
-- [ ] **OAuth infrastructure:** public JWKS and token exchange, separate from the
-  existing authorization-code exchange. Verify form encoding and suppression of
-  client API-key headers. Reference: `Zig: src/oauth.zig`.
+- [x] **OAuth infrastructure:** public JWKS and form-encoded token exchange.
+  [Workload identity usage](docs/guides/resources.md#oauth-workload-identity).
 - [ ] **System One / alpha Decisions:** preserve the alpha operation's server
   override, rather than blindly using the normal `/api/v1` base.
   Reference: `Zig: src/decisions.zig`.

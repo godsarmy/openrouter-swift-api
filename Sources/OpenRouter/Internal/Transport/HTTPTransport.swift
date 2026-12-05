@@ -171,20 +171,47 @@ struct HTTPTransport: @unchecked Sendable {
     path: String,
     queryItems: [URLQueryItem] = [],
     responseType: Response.Type,
+    requiresAPIKey: Bool = true,
     options: RequestOptions? = nil
   ) async throws -> Response {
     try await get(
-      path: .raw(path), queryItems: queryItems, responseType: responseType, options: options)
+      path: .raw(path), queryItems: queryItems, responseType: responseType,
+      requiresAPIKey: requiresAPIKey, options: options)
   }
 
   func get<Response: Decodable>(
     path: HTTPPath,
     queryItems: [URLQueryItem] = [],
     responseType: Response.Type,
+    requiresAPIKey: Bool = true,
     options: RequestOptions? = nil
   ) async throws -> Response {
-    let request = try buildGetRequest(path: path, queryItems: queryItems, options: options)
+    let request = try buildGetRequest(
+      path: path, queryItems: queryItems, requiresAPIKey: requiresAPIKey, options: options)
     log(.init(message: "request", method: "GET", path: redactedPath(from: request)))
+    let (data, response) = try await execute(request: request, options: options)
+    return try decodeResponse(data: data, response: response, responseType: responseType)
+  }
+
+  func postPublicForm<Response: Decodable>(
+    path: String,
+    fields: [(String, String)],
+    responseType: Response.Type,
+    options: RequestOptions? = nil
+  ) async throws -> Response {
+    var request = try buildGetRequest(
+      path: .raw(path), requiresAPIKey: false, options: options)
+    request.httpMethod = "POST"
+    request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+    let allowed = CharacterSet(
+      charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789*-._")
+    func encode(_ value: String) -> String {
+      value.addingPercentEncoding(withAllowedCharacters: allowed)?
+        .replacingOccurrences(of: "%20", with: "+") ?? ""
+    }
+    let body = fields.map { "\(encode($0.0))=\(encode($0.1))" }.joined(separator: "&")
+    request.httpBody = Data(body.utf8)
+    log(.init(message: "request", method: "POST", path: redactedPath(from: request)))
     let (data, response) = try await execute(request: request, options: options)
     return try decodeResponse(data: data, response: response, responseType: responseType)
   }
@@ -221,16 +248,7 @@ struct HTTPTransport: @unchecked Sendable {
     sortedKeys: Bool = false,
     options: RequestOptions? = nil
   ) throws -> URLRequest {
-    if !requiresAPIKey,
-      session.configuration.httpAdditionalHeaders?.keys.contains(where: {
-        ($0 as? String)?.caseInsensitiveCompare("Authorization") == .orderedSame
-      }) == true
-    {
-      throw OpenRouterError.unauthenticatedSessionRequired
-    }
-    if requiresAPIKey && (configuration.apiKey?.isEmpty ?? true) {
-      throw OpenRouterError.missingAPIKey
-    }
+    try validateAuthentication(requiresAPIKey: requiresAPIKey)
 
     let url = (options?.baseURL ?? configuration.baseURL).appendingPathComponent(path)
 
@@ -265,11 +283,10 @@ struct HTTPTransport: @unchecked Sendable {
     path: HTTPPath,
     queryItems: [URLQueryItem] = [],
     accept: String = "application/json",
+    requiresAPIKey: Bool = true,
     options: RequestOptions? = nil
   ) throws -> URLRequest {
-    guard let apiKey = configuration.apiKey, !apiKey.isEmpty else {
-      throw OpenRouterError.missingAPIKey
-    }
+    try validateAuthentication(requiresAPIKey: requiresAPIKey)
 
     guard
       var components = URLComponents(
@@ -298,12 +315,30 @@ struct HTTPTransport: @unchecked Sendable {
     request.httpMethod = "GET"
     request.timeoutInterval = options?.timeout ?? configuration.timeout
     request.setValue(accept, forHTTPHeaderField: "Accept")
-    request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+    if requiresAPIKey, let apiKey = configuration.apiKey {
+      request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+    }
 
     applyCommonHeaders(to: &request)
     applyExtraHeaders(options?.extraHeaders ?? [:], to: &request)
 
+    if !requiresAPIKey {
+      request.setValue(nil, forHTTPHeaderField: "Authorization")
+    }
     return request
+  }
+
+  private func validateAuthentication(requiresAPIKey: Bool) throws {
+    if !requiresAPIKey,
+      session.configuration.httpAdditionalHeaders?.keys.contains(where: {
+        ($0 as? String)?.caseInsensitiveCompare("Authorization") == .orderedSame
+      }) == true
+    {
+      throw OpenRouterError.unauthenticatedSessionRequired
+    }
+    if requiresAPIKey && (configuration.apiKey?.isEmpty ?? true) {
+      throw OpenRouterError.missingAPIKey
+    }
   }
 
   func buildPatchRequest<Body: Encodable>(

@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 132 |
-| Current-spec operations not implemented | 14 |
+| Current-spec operations implemented by the SDK | 134 |
+| Current-spec operations not implemented | 12 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -361,7 +361,7 @@ availability, and server override before implementing it.
 | [x] | GET | `/datasets/session-cost` | `getSessionCost`; alias `client.datasets.sessionCost`; [usage and attribution](../guides/resources.md#session-costs) |
 | [x] | GET | `/external-users` | `listExternalUsers`; alias: `client.externalUsers.list` |
 | [x] | GET | `/external-users/{user}` | `getExternalUser`; alias: `client.externalUsers.get` |
-| [ ] | GET | `/oauth/jwks` | `listOauthJwks` |
+| [x] | GET | `/oauth/jwks` | `getOAuthJWKS`; alias: `client.oauth.jwks` |
 | [x] | GET | `/organization/settings` | `getOrganizationSettings`; alias: `client.organization.getSettings` |
 | [x] | GET | `/presets` | `listPresets`; alias: `client.presets.list` |
 | [x] | GET | `/presets/{slug}` | `getPreset`; alias: `client.presets.get` |
@@ -392,7 +392,7 @@ availability, and server override before implementing it.
 | [ ] | POST | `/credits/coinbase` | `createCoinbaseCharge` |
 | [x] | POST | `/external-users` | `createExternalUser`; alias: `client.externalUsers.create` |
 | [x] | POST | `/generation/feedback` | `submitGenerationFeedback`; alias `client.generations.submitFeedback`; [usage and retries](../guides/resources.md#generation-feedback) |
-| [ ] | POST | `/oauth/token` | `createOauthToken` |
+| [x] | POST | `/oauth/token` | `exchangeOAuthToken`; alias: `client.oauth.exchangeToken` |
 | [x] | POST | `/private-endpoints` | `createPrivateEndpoint`; alias: `client.privateEndpoints.create` |
 | [x] | POST | `/private-endpoints/{id}/activate` | `activatePrivateEndpoint`; alias: `client.privateEndpoints.activate` |
 | [x] | POST | `/private-endpoints/{id}/disable` | `disablePrivateEndpoint`; alias: `client.privateEndpoints.disable` |
@@ -428,6 +428,7 @@ availability, and server override before implementing it.
 
 - Analytics meta/query use a focused November 4 contract review, including classifier options and unset-bucket filtering; see [analytics queries](../guides/analytics.md). Management-key access was not tested live.
 
+- OAuth workload identity follows the December 5 contract review. See [token exchange and signing keys](../guides/resources.md#oauth-workload-identity).
 - Vault secret management follows the December 5 contract review. See [Vault](../guides/resources.md#vault).
 - Container files follow the December 4 contract review. See [cursor handling, binary downloads, and promotion](../guides/resources.md#container-files).
 - SCIM group listing, workspace mappings, and sync jobs follow the December 4 contract review. See [SCIM](../guides/resources.md#scim).
