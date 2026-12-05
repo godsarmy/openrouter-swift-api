@@ -77,7 +77,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Private endpoints](docs/guides/resources.md#private-endpoints) are supported.
 [SCIM workspace mappings and sync jobs](docs/guides/resources.md#scim) are supported.
 [Container file listing, downloads, and promotion](docs/guides/resources.md#container-files) are supported.
-**Next in endpoint parity is Vault.**
+[Vault secret management](docs/guides/resources.md#vault) is supported.
+**Next in endpoint parity is OAuth infrastructure.**
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 

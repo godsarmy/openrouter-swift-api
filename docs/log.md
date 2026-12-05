@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-05
+
+- Added Vault secret scope, metadata, and write guidance. The Swift SDK covers 132 of 146 operations in the October 31 inventory.
+
 ## 2026-12-04
 
 - Added container file cursor, binary download, and durable storage guidance. The Swift SDK covers 124 of 146 operations in the October 31 inventory.

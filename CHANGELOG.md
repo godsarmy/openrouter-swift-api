@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Workspace and intern Vault secret management, including effective metadata and server-side secret copy.
+
 - Container file listing with resume cursors, metadata lookup, binary downloads, and promotion to durable workspace storage.
 
 - Enterprise SCIM group listing, workspace mapping management with explicit membership retention, and asynchronous directory sync jobs.

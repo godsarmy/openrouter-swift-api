@@ -185,6 +185,37 @@ Sync creation returns HTTP 202 when the server accepts the job. Check
 because it can identify optional work that failed after groups synchronized.
 Retain the returned job ID to check progress without requesting another sync.
 
+## Vault
+
+Use an API key for an active workspace with Intern API programme access and a
+non-regional OpenRouter endpoint. The key selects the workspace. Intern
+operations apply to an intern within that workspace. An intern's own key is
+confined to that intern. Writes depend on the caller's Vault write access.
+
+```swift
+let vault = client.vault
+let stored = try await vault.storeSecret(
+  name: "service_token", .init(value: serviceToken, hosts: ["api.example.com"]))
+let copied = try await vault.copySecretsToIntern(
+  internID: internID, .init(names: [stored.data.name]))
+let effective = try await vault.listEffectiveSecrets(internID: internID)
+```
+
+List operations return metadata only and support `limit` and `offset`. When
+`hasMore` is true, advance the offset by the number of entries received. Effective
+secrets report the winning scope for each name in precedence order from the
+intern to its attached vault to the workspace.
+
+Secret writes create or replace a value and bind it to exact hostnames. The SDK
+redacts the value in request descriptions and omits server response text from
+store errors, which retain the status and API code when available. Copying
+replaces matching intern secrets and preserves host bindings. The copy fails as
+a whole if a workspace secret is missing or lacks host bindings.
+
+Delete operations require HTTP 204 on success. A repeated delete can return
+HTTP 404 after the first succeeds. Some legacy secrets appear in metadata lists
+but must be stored again through the API before they can be deleted or copied.
+
 ## Session costs
 
 Use any valid OpenRouter API key to read the weekly refreshed median USD

@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 124 |
-| Current-spec operations not implemented | 22 |
+| Current-spec operations implemented by the SDK | 132 |
+| Current-spec operations not implemented | 14 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -348,8 +348,8 @@ availability, and server override before implementing it.
 | [x] | DELETE | `/external-users/{user}` | `deleteExternalUser`; alias: `client.externalUsers.delete`; HTTP 204 soft deactivation |
 | [x] | DELETE | `/private-endpoints/{id}` | `deletePrivateEndpoint`; alias: `client.privateEndpoints.delete` |
 | [x] | DELETE | `/scim/group-mappings/{id}` | `deleteSCIMGroupMapping`; alias: `client.scim.deleteGroupMapping` |
-| [ ] | DELETE | `/vault/interns/{internId}/secrets/{name}` | `deleteInternVaultSecret` |
-| [ ] | DELETE | `/vault/secrets/{name}` | `deleteVaultSecret` |
+| [x] | DELETE | `/vault/interns/{internId}/secrets/{name}` | `deleteInternVaultSecret`; alias: `client.vault.deleteInternSecret` |
+| [x] | DELETE | `/vault/secrets/{name}` | `deleteVaultSecret`; alias: `client.vault.deleteSecret` |
 | [x] | DELETE | `/workspaces/{workspace_ref}/budgets/{interval}` | `deleteWorkspaceBudget`; alias: `client.workspaces.deleteBudget` |
 | [x] | GET | `/analytics/meta` | `getAnalyticsMeta`; alias: `client.analytics.getMeta` |
 | [x] | GET | `/benchmarks` | `getBenchmarks`; alias `client.benchmarks.list`; [benchmark guide](../guides/benchmarks.md) |
@@ -376,9 +376,9 @@ availability, and server override before implementing it.
 | [x] | GET | `/tools` | `listTools`; alias: `client.tools.list` |
 | [x] | GET | `/tools/{name}` | `getTool`; alias: `client.tools.get` |
 | [ ] | GET | `/vault/interns/{internId}/connections` | `listInternConnections` |
-| [ ] | GET | `/vault/interns/{internId}/effective-secrets` | `listInternEffectiveVaultSecrets` |
-| [ ] | GET | `/vault/interns/{internId}/secrets` | `listInternVaultSecrets` |
-| [ ] | GET | `/vault/secrets` | `listVaultSecrets` |
+| [x] | GET | `/vault/interns/{internId}/effective-secrets` | `listInternEffectiveVaultSecrets`; alias: `client.vault.listEffectiveSecrets` |
+| [x] | GET | `/vault/interns/{internId}/secrets` | `listInternVaultSecrets`; alias: `client.vault.listInternSecrets` |
+| [x] | GET | `/vault/secrets` | `listVaultSecrets`; alias: `client.vault.listSecrets` |
 | [x] | GET | `/workspaces/{workspace_ref}/budgets` | `listWorkspaceBudgets`; alias: `client.workspaces.listBudgets` |
 | [x] | GET | `/workspaces/{workspace_ref}/budgets/{interval}` | `getWorkspaceBudget`; alias: `client.workspaces.getBudget` |
 | [x] | GET | `/workspaces/{id}/members` | `listWorkspaceMembers`; alias: `client.workspaces.listMembers` |
@@ -401,10 +401,10 @@ availability, and server override before implementing it.
 | [x] | POST | `/scim/group-mappings` | `createSCIMGroupMapping`; alias: `client.scim.createGroupMapping` |
 | [x] | POST | `/scim/sync-jobs` | `createSCIMSyncJob`; alias: `client.scim.createSyncJob` |
 | [ ] | POST | `/systemone` | `createSystemone` |
-| [ ] | POST | `/vault/interns/{internId}/secrets/copy` | `copyVaultSecretsToIntern` |
+| [x] | POST | `/vault/interns/{internId}/secrets/copy` | `copyVaultSecretsToIntern`; alias: `client.vault.copySecretsToIntern` |
 | [ ] | PUT | `/private-endpoints/{id}/pricing` | `updatePrivateEndpointPricing` |
-| [ ] | PUT | `/vault/interns/{internId}/secrets/{name}` | `storeInternVaultSecret` |
-| [ ] | PUT | `/vault/secrets/{name}` | `storeVaultSecret` |
+| [x] | PUT | `/vault/interns/{internId}/secrets/{name}` | `storeInternVaultSecret`; alias: `client.vault.storeInternSecret` |
+| [x] | PUT | `/vault/secrets/{name}` | `storeVaultSecret`; alias: `client.vault.storeSecret` |
 | [x] | PUT | `/workspaces/{workspace_ref}/budgets/{interval}` | `upsertWorkspaceBudget`; alias: `client.workspaces.upsertBudget` |
 
 ## Additional operations in the October 30 snapshot
@@ -428,6 +428,7 @@ availability, and server override before implementing it.
 
 - Analytics meta/query use a focused November 4 contract review, including classifier options and unset-bucket filtering; see [analytics queries](../guides/analytics.md). Management-key access was not tested live.
 
+- Vault secret management follows the December 5 contract review. See [Vault](../guides/resources.md#vault).
 - Container files follow the December 4 contract review. See [cursor handling, binary downloads, and promotion](../guides/resources.md#container-files).
 - SCIM group listing, workspace mappings, and sync jobs follow the December 4 contract review. See [SCIM](../guides/resources.md#scim).
 - Private endpoints follow the December 1 contract review. The Swift pricing helper uses `PATCH /private-endpoints/{id}`. The dated standalone PUT pricing and parameter routes remain unchecked. See [private endpoints](../guides/resources.md#private-endpoints).
