@@ -240,6 +240,37 @@ The SDK leaves signature and claim verification to the caller. The subject and
 access tokens are redacted from diagnostic descriptions. Exchange errors keep
 the HTTP status and known OAuth error identifier while dropping response text.
 
+## Decisions
+
+Use `client.systemOne.create` for System One models or
+`client.alpha.decisions.create` for the alpha Decisions API. Both accept named
+questions for binary judgments (`noul`), choices, ordered scores, and bounding
+boxes. The response maps those names to typed answers and can report a refusal
+for an individual question.
+
+```swift
+let request = DecisionsRequest(
+  model: modelID,
+  state: .object(["ticket": .string(ticketText)]),
+  questions: [
+    "is_bug": .noul(instructions: .string("Is this a software defect?")),
+    "urgency": .score(criteria: [.string("low"), .string("high")])
+  ])
+let result = try await client.alpha.decisions.create(request)
+if case .noul(let probability, _)? = result.answers["is_bug"] {
+  print(probability)
+}
+```
+
+State accepts text or structured JSON. Alpha Decisions supports media parts in
+state and optional named PNG or JPEG assets. Supported media and question types
+depend on the provider.
+
+The default alpha URL is `https://openrouter.ai/api/alpha/decisions`. With a
+custom API base or per-request override, end the base path in `/v1` so the SDK
+can resolve its sibling `/alpha/decisions` route while preserving any proxy
+prefix.
+
 ## Session costs
 
 Use any valid OpenRouter API key to read the weekly refreshed median USD

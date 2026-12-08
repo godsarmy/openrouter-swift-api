@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 134 |
-| Current-spec operations not implemented | 12 |
+| Current-spec operations implemented by the SDK | 136 |
+| Current-spec operations not implemented | 10 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -387,7 +387,7 @@ availability, and server override before implementing it.
 | [x] | PATCH | `/private-endpoints/{id}` | `updatePrivateEndpoint`; alias: `client.privateEndpoints.update` |
 | [x] | PATCH | `/scim/group-mappings/{id}` | `updateSCIMGroupMapping`; alias: `client.scim.updateGroupMapping` |
 | [x] | POST | `/analytics/query` | `queryAnalytics`; alias: `client.analytics.query` |
-| [ ] | POST | `/api/alpha/decisions` | `createApiAlphaDecisions` |
+| [x] | POST | `/api/alpha/decisions` | `createAlphaDecision`; alias: `client.alpha.decisions.create` |
 | [x] | POST | `/containers/{container_id}/files/{file_id}/promote` | `promoteContainerFile`; alias: `client.containers.files.promote` |
 | [ ] | POST | `/credits/coinbase` | `createCoinbaseCharge` |
 | [x] | POST | `/external-users` | `createExternalUser`; alias: `client.externalUsers.create` |
@@ -400,7 +400,7 @@ availability, and server override before implementing it.
 | [x] | POST | `/private-endpoints/{id}/validate` | `validatePrivateEndpoint`; alias: `client.privateEndpoints.validate` |
 | [x] | POST | `/scim/group-mappings` | `createSCIMGroupMapping`; alias: `client.scim.createGroupMapping` |
 | [x] | POST | `/scim/sync-jobs` | `createSCIMSyncJob`; alias: `client.scim.createSyncJob` |
-| [ ] | POST | `/systemone` | `createSystemone` |
+| [x] | POST | `/systemone` | `createSystemOne`; alias: `client.systemOne.create` |
 | [x] | POST | `/vault/interns/{internId}/secrets/copy` | `copyVaultSecretsToIntern`; alias: `client.vault.copySecretsToIntern` |
 | [ ] | PUT | `/private-endpoints/{id}/pricing` | `updatePrivateEndpointPricing` |
 | [x] | PUT | `/vault/interns/{internId}/secrets/{name}` | `storeInternVaultSecret`; alias: `client.vault.storeInternSecret` |
@@ -428,6 +428,7 @@ availability, and server override before implementing it.
 
 - Analytics meta/query use a focused November 4 contract review, including classifier options and unset-bucket filtering; see [analytics queries](../guides/analytics.md). Management-key access was not tested live.
 
+- System One and alpha Decisions follow the December 7 contract review. See [Decisions](../guides/resources.md#decisions).
 - OAuth workload identity follows the December 5 contract review. See [token exchange and signing keys](../guides/resources.md#oauth-workload-identity).
 - Vault secret management follows the December 5 contract review. See [Vault](../guides/resources.md#vault).
 - Container files follow the December 4 contract review. See [cursor handling, binary downloads, and promotion](../guides/resources.md#container-files).

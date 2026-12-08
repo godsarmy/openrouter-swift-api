@@ -49,7 +49,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure is implemented. System One / alpha Decisions is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. The next step is reviewing the retained Zig intern and dataset routes.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -70,9 +70,8 @@ diagnostics and document destructive operations and retry behavior.
   effective metadata, and secret copy. [Usage and scope](docs/guides/resources.md#vault).
 - [x] **OAuth infrastructure:** public JWKS and form-encoded token exchange.
   [Workload identity usage](docs/guides/resources.md#oauth-workload-identity).
-- [ ] **System One / alpha Decisions:** preserve the alpha operation's server
-  override, rather than blindly using the normal `/api/v1` base.
-  Reference: `Zig: src/decisions.zig`.
+- [x] **System One / alpha Decisions:** typed questions and answers on both routes,
+  with the alpha server path resolved separately. [Usage](docs/guides/resources.md#decisions).
 - [ ] **Retained Zig routes outside Swift's dated spec inventory:** evaluate intern
   lifecycle/chat/daemon/invoke/provision/suspend and the Artificial Analysis and
   Design Arena dataset routes. Decide explicitly whether to support them in both
