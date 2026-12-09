@@ -68,6 +68,23 @@ and Design Arena), intern list/create/get/update/delete, and intern chat, daemon
 daemon signing, invoke, provision, and suspend. Spec absence alone does not prove
 server-side removal. Keep these separate from current-spec coverage targets.
 
+### December 8 review of retained routes
+
+The December 8 [OpenRouter OpenAPI download](https://openrouter.ai/openapi.json)
+contains 198 HTTP operations. Its SHA-256 is
+`806993f2526d4b61324f6b410f0f74ba89e54de08bb8fab40a9e2c9b67036fb9`.
+This focused review leaves the dated coverage inventory intact.
+
+| Zig routes | Evidence and parity decision |
+|---|---|
+| `GET/POST /interns`, `GET/PATCH/DELETE /interns/{id}`, `GET /interns/{id}/daemon`, and `POST /interns/{id}/{daemon/sign,invoke,provision,suspend,chat/completions}` | All 11 are absent from the December 8 spec. The official Go SDK tree at [3eec34a](https://github.com/OpenRouterTeam/go-sdk/tree/3eec34acea9eb420b48c1b09918e3b4a537902c2) contains Vault intern operations but no Interns resource, and the former intern-chat guide returned HTTP 404. Defer these routes in Swift and treat the Zig implementations as compatibility surface pending a confirmed upstream contract. Runtime availability for enrolled accounts was not tested. |
+| `GET /datasets/benchmarks/artificial-analysis` and `GET /datasets/benchmarks/design-arena` | Both paths are absent from the December 8 spec. OpenRouter [documents the unified benchmark route](https://openrouter.ai/docs/api/api-reference/benchmarks/get-benchmarks) as the way to reproduce legacy per-source result shapes. Use the [unified benchmark API](../guides/benchmarks.md) in both SDKs, and keep the legacy paths as Zig compatibility surface. |
+
+The Vault intern connections route is listed in the current spec and remains a
+separate parity gap. Alpha Extractions is also listed and is the next planned
+Swift addition. Both route families were reviewed without sending authenticated
+requests or modifying Zig.
+
 ## October 31 guardrails milestone
 
 The guardrails schema review used a fresh **2026-10-31** snapshot, SHA-256

@@ -49,7 +49,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. The next step is reviewing the retained Zig intern and dataset routes.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -72,11 +72,11 @@ diagnostics and document destructive operations and retry behavior.
   [Workload identity usage](docs/guides/resources.md#oauth-workload-identity).
 - [x] **System One / alpha Decisions:** typed questions and answers on both routes,
   with the alpha server path resolved separately. [Usage](docs/guides/resources.md#decisions).
-- [ ] **Retained Zig routes outside Swift's dated spec inventory:** evaluate intern
-  lifecycle/chat/daemon/invoke/provision/suspend and the Artificial Analysis and
-  Design Arena dataset routes. Decide explicitly whether to support them in both
-  SDKs; absence from a newer spec alone does not prove removal.
-  Reference: `Zig: src/interns.zig`, `src/datasets.zig`.
+- [ ] **Alpha Extractions:** add typed fields and extraction results, reusing
+  alpha URL resolution and verifying the current request and response contract.
+- [x] **Retained Zig routes:** defer the intern surface in Swift pending a
+  confirmed upstream contract. Use unified benchmarks in both SDKs.
+  [December 8 review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes).
 
 ## Align behavior on shared endpoints
 

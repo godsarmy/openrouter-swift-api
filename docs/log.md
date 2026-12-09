@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-08
+
+- Recorded the retained Zig intern and benchmark route review and scheduled alpha Extractions next.
+
 ## 2026-12-07
 
 - Added Decisions examples and alpha URL guidance. The Swift SDK covers 136 of 146 operations in the October 31 inventory.

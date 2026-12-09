@@ -80,7 +80,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Vault secret management](docs/guides/resources.md#vault) is supported.
 [OAuth signing keys and workload identity token exchange](docs/guides/resources.md#oauth-workload-identity) are supported.
 [System One and alpha Decisions](docs/guides/resources.md#decisions) are supported.
-**Next in endpoint parity is reviewing the retained Zig intern and dataset routes.**
+**Next in endpoint parity is alpha Extractions.**
+The [retained Zig route review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes) records the intern and benchmark compatibility decisions.
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).
 
