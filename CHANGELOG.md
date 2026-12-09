@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Vault intern connection listing with typed routing metadata.
+
 - Alpha Extractions with typed fields and answers, image and PDF assets, and shared alpha URL routing.
 
 - System One and alpha Decisions with typed questions, answers, and multimodal image assets.

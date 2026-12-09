@@ -50,10 +50,34 @@ final class OpenRouterVaultTests: XCTestCase {
     }
   }
 
-  private func makeClient() -> OpenRouterClient {
+  func testInternConnectionsAndScopedRouting() async throws {
+    let client = makeClient()
+    let workspace = try await client.vault.listInternConnections(internID: "intern/a?")
+    XCTAssertEqual(workspace.data.map(\.key), ["github", "mcp:example.com"])
+    XCTAssertNil(workspace.routing)
+    XCTAssertNil(workspace.routingText)
+
+    let own = try await makeClient(key: "intern-key").listInternConnections(internID: "own")
+    let routing = try XCTUnwrap(own.routing)
+    XCTAssertEqual(routing.agentID, "own")
+    XCTAssertEqual(routing.mcpOrigins.first?.routes.first?.pathPrefix, "/mcp")
+    XCTAssertNil(routing.mcpOrigins.first?.status)
+    XCTAssertEqual(routing.customOrigins.first?.status.failure, "expired")
+    XCTAssertEqual(routing.github.apps.first?.installations.first?.coverage?.repositoryCount, 2)
+    XCTAssertNil(routing.secrets.first?.hosts)
+    XCTAssertEqual(own.routingText, "GitHub")
+    do {
+      _ = try await client.vault.listInternConnections(internID: "foreign")
+      XCTFail("Expected inaccessible intern to return 404")
+    } catch let error as OpenRouterError {
+      XCTAssertTrue(error.isNotFound)
+    }
+  }
+
+  private func makeClient(key: String = "workspace-key") -> OpenRouterClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [VaultOfflineProtocol.self]
-    return OpenRouterClient(apiKey: "workspace-key", session: URLSession(configuration: config))
+    return OpenRouterClient(apiKey: key, session: URLSession(configuration: config))
   }
 }
 
@@ -65,7 +89,9 @@ private final class VaultOfflineProtocol: URLProtocol {
     do {
       let url = try XCTUnwrap(request.url)
       let components = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false))
-      XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer workspace-key")
+      let expectedKey =
+        url.path == "/api/v1/vault/interns/own/connections" ? "intern-key" : "workspace-key"
+      XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer \(expectedKey)")
       let workspace = "/api/v1/vault/secrets"
       let intern = "/api/v1/vault/interns/intern%2Fa%3F"
       let internSecrets = intern + "/secrets"
@@ -75,6 +101,29 @@ private final class VaultOfflineProtocol: URLProtocol {
       var status = 200
       let json: String
       switch (request.httpMethod, components.percentEncodedPath) {
+      case ("GET", intern + "/connections"):
+        XCTAssertNil(components.query)
+        json =
+          #"{"data":[{"key":"github"},{"key":"mcp:example.com"}],"routing":null,"routing_text":null}"#
+      case ("GET", "/api/v1/vault/interns/own/connections"):
+        json = """
+          {"data":[{"key":"github"}],"routing_text":"GitHub","routing":{
+            "agent_id":"own","read_at":"2026-12-09T00:00:00Z",
+            "github":{"apps":[{"app_id":null,"app_slug":"app","scope":"workspace",
+              "installations":[{"credential_id":"id","account":"Example","account_type":"organization",
+                "is_enabled":true,"is_off_for_intern":false,"holds_token":true,"shadowed_by":null,
+                "coverage":{"selection":"selected","repository_count":2,"checked_at":"now"}}],
+              "member_links":[]}],"tokens":[]},
+            "google":{"accounts":[]},"slack":{"member_links":[]},"host_rules":[],
+            "mcp_origins":[{"host":"example.com","account_key":null,"is_personal":true,
+              "routes":[{"host":"example.com","path_prefix":"/mcp"}],"status":null}],
+            "custom_origins":[{"host":"custom.example","path_prefix":null,
+              "status":{"state":"failing","failure":"expired"}}],
+            "secrets":[{"name":"legacy","hosts":null,"scope":"workspace","created_at":"now"}]}}
+          """
+      case ("GET", "/api/v1/vault/interns/foreign/connections"):
+        status = 404
+        json = #"{"error":{"code":404,"message":"Not found"}}"#
       case ("GET", workspace):
         XCTAssertEqual(
           components.queryItems,

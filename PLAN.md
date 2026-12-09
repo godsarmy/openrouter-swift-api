@@ -40,16 +40,14 @@ to repeat the route comparison.
 - [ ] Resolve audio request encoding: Zig transcription serializes JSON
   `input_audio` (`Zig: src/audio.zig`), whereas Swift constructs a multipart file
   upload. Check the current official contract, not whichever SDK was implemented first.
-- [ ] Track common upstream gaps, not just differences: neither SDK implements
-  `GET /vault/interns/{internId}/connections`, listed in Swift's dated spec
-  inventory and acknowledged as missing in Zig's coverage. The December 8 snapshot still lists it. Implement this route next,
-  using the current connections and routing metadata contract.
+- [x] **Vault intern connections:** Swift implements connection listing and
+  typed routing metadata. Zig parity remains open.
 
 ## Remaining Swift endpoint families
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -74,6 +72,8 @@ diagnostics and document destructive operations and retry behavior.
   with the alpha server path resolved separately. [Usage](docs/guides/resources.md#decisions).
 - [x] **Alpha Extractions:** typed fields and answers with shared alpha URL
   resolution. [Usage](docs/guides/resources.md#alpha-extractions).
+- [ ] **Private provider management:** verify the current contract for listing,
+  creating, reading, updating, and deleting private providers.
 - [x] **Retained Zig routes:** defer the intern surface in Swift pending a
   confirmed upstream contract. Use unified benchmarks in both SDKs.
   [December 8 review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes).

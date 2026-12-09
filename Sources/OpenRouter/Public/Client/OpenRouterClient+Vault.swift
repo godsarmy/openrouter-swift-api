@@ -66,6 +66,15 @@ extension OpenRouterClient {
       responseType: VaultSecretCopyResponse.self, options: options)
   }
 
+  /// Lists enabled connections visible to the intern within the API key's workspace.
+  public func listInternConnections(
+    internID: String, options: RequestOptions? = nil
+  ) async throws -> VaultInternConnectionsResponse {
+    try await transport.get(
+      path: .preEscaped(internVaultPath(internID) + "/connections"),
+      responseType: VaultInternConnectionsResponse.self, options: options)
+  }
+
   private func internVaultPath(_ internID: String) -> String {
     "vault/interns/\(escapePathSegment(internID))"
   }
@@ -143,6 +152,12 @@ extension OpenRouterClient {
     ) async throws -> VaultEffectiveSecretListResponse {
       try await client.listInternEffectiveVaultSecrets(
         internID: internID, limit: limit, offset: offset, options: options)
+    }
+
+    public func listInternConnections(
+      internID: String, options: RequestOptions? = nil
+    ) async throws -> VaultInternConnectionsResponse {
+      try await client.listInternConnections(internID: internID, options: options)
     }
 
     public func copySecretsToIntern(

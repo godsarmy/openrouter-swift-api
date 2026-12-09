@@ -216,6 +216,13 @@ Delete operations require HTTP 204 on success. A repeated delete can return
 HTTP 404 after the first succeeds. Some legacy secrets appear in metadata lists
 but must be stored again through the API before they can be deleted or copied.
 
+List the intern's visible, enabled connections with
+`client.vault.listInternConnections(internID:)`. The response includes
+connection keys such as `github` or `mcp:example.com`. When called with the
+intern's own key, it can also include typed routing metadata and routing text.
+Check `routing` and `routingText` independently for null. Connection keys can
+still be present when routing metadata is unavailable.
+
 ## OAuth workload identity
 
 Configure an OpenRouter federation policy that trusts your identity provider.

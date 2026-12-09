@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-09
+
+- Added Vault intern connections guidance. The Swift SDK covers 138 of 146 operations in the October 31 inventory.
+
 ## 2026-12-08
 
 - Added alpha Extractions usage and proxy routing guidance. The Swift SDK covers 137 of 146 operations in the October 31 inventory.

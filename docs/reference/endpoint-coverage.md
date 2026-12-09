@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 137 |
-| Current-spec operations not implemented | 9 |
+| Current-spec operations implemented by the SDK | 138 |
+| Current-spec operations not implemented | 8 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -375,7 +375,7 @@ availability, and server override before implementing it.
 | [x] | GET | `/scim/sync-jobs/{id}` | `getSCIMSyncJob`; alias: `client.scim.getSyncJob` |
 | [x] | GET | `/tools` | `listTools`; alias: `client.tools.list` |
 | [x] | GET | `/tools/{name}` | `getTool`; alias: `client.tools.get` |
-| [ ] | GET | `/vault/interns/{internId}/connections` | `listInternConnections` |
+| [x] | GET | `/vault/interns/{internId}/connections` | `listInternConnections`; alias: `client.vault.listInternConnections` |
 | [x] | GET | `/vault/interns/{internId}/effective-secrets` | `listInternEffectiveVaultSecrets`; alias: `client.vault.listEffectiveSecrets` |
 | [x] | GET | `/vault/interns/{internId}/secrets` | `listInternVaultSecrets`; alias: `client.vault.listInternSecrets` |
 | [x] | GET | `/vault/secrets` | `listVaultSecrets`; alias: `client.vault.listSecrets` |
