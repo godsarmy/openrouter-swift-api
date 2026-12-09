@@ -6,6 +6,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-09
+
 ### Added
 
 - Private provider management with typed create, update, and delete responses.
@@ -25,6 +27,12 @@ This project follows semantic versioning once public releases are tagged.
 - Enterprise SCIM group listing, workspace mapping management with explicit membership retention, and asynchronous directory sync jobs.
 
 - Management-key private endpoints lifecycle with decimal-string pricing, partial updates, and typed draft recovery after failed activation.
+
+### Compatibility and operational notes
+
+- Workload identity exchange omits the client API key and returns a short-lived bearer token.
+- Alpha Decisions and Extractions preserve the proxy prefix when resolving an alpha route from a custom `/v1` base.
+- The December 9 endpoint audit records 143 of 198 current operations in Swift.
 
 ## 0.7.0 - 2026-12-01
 
