@@ -37,9 +37,8 @@ The [shared snapshot baseline](docs/reference/sdk-parity.md) records the route
 comparison, snapshot digest, and scope. Use `scripts/compare_api_coverage.py`
 to repeat the route comparison.
 
-- [ ] Resolve audio request encoding: Zig transcription serializes JSON
-  `input_audio` (`Zig: src/audio.zig`), whereas Swift constructs a multipart file
-  upload. Check the current official contract, not whichever SDK was implemented first.
+- [x] **Audio request encoding:** the December 9 transcription contract accepts
+  both JSON and multipart. Field and provider behavior parity remains a follow-up.
 - [x] **Vault intern connections:** Swift implements connection listing and
   typed routing metadata. Zig parity remains open.
 
@@ -47,7 +46,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. A fresh coverage audit is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -74,8 +73,15 @@ diagnostics and document destructive operations and retry behavior.
   resolution. [Usage](docs/guides/resources.md#alpha-extractions).
 - [x] **Private provider management:** list, create, get, update, and delete.
   [Usage](docs/guides/resources.md#private-providers).
-- [ ] **Coverage audit:** compare Swift and Zig against a fresh OpenAPI snapshot
-  and prioritize gaps that remain in the current contract.
+- [x] **Coverage audit:** [December 9 Swift and Zig comparison](docs/reference/sdk-parity.md#december-9-coverage-audit).
+- [ ] **Audio and rerank discovery:** add speech and transcription model list
+  and detail routes and the rerank model list.
+- [ ] **Batch lifecycle, presets, and async media:** add batch results and
+  cancellation, preset deletion and restoration, and async image and speech jobs.
+- [ ] **Guardrail policies:** verify the new policy and assignment contracts
+  alongside the additional SCIM APIs.
+- [ ] **Credits:** evaluate machine-payment support separately. Keep the
+  deprecated Coinbase route deferred.
 - [x] **Retained Zig routes:** defer the intern surface in Swift pending a
   confirmed upstream contract. Use unified benchmarks in both SDKs.
   [December 8 review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes).

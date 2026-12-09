@@ -154,6 +154,40 @@ operations are shared and 56 remain Zig-only; legacy completions remains
 Swift-only. Offline validation does not establish organization entitlements or
 live dashboard behavior.
 
+## December 9 coverage audit
+
+The [OpenRouter OpenAPI snapshot](https://openrouter.ai/openapi.json) contains
+139 paths and 198 operations. Its SHA-256 is
+`6a53e9a530fcf9d32a4a3530afdcc74dce798ddd35a75b8c109812655d6df5f0`.
+The comparison uses Swift `6c9a996feff991c4b19db4265aedcba87f79678b` and
+[Zig `5ae5da5`](https://github.com/godsarmy/openrouter-zig-sdk/blob/5ae5da52523c28cc8dcd7cf7cf971d9f32a64a70/docs/api/coverage.md).
+
+| Result | Swift | Zig |
+|---|---:|---:|
+| Documented current operations | 143 | 136 |
+| Current operations missing | 55 | 62 |
+| Implemented tracker entries outside the snapshot | 1 | 14 |
+
+Both SDKs cover the same 136 current operations. Swift additionally covers
+private provider management (five operations), Vault intern connections, and
+alpha Extractions. Swift retains legacy completions. Zig retains the 13
+[intern and benchmark operations](#december-8-review-of-retained-routes) and the
+standalone private-endpoint pricing PUT. The current spec places pricing and
+declared parameter updates on the main private-endpoint PATCH.
+
+The [endpoint tracker](endpoint-coverage.md) lists all 55 Swift gaps. The
+priorities below reflect contract dependencies and the existing SDK surface.
+
+| Priority | Family | Missing operations | Scope |
+|---|---|---:|---|
+| 1 | Audio and rerank discovery | 5 | Add four audio catalog reads and one rerank model listing. The transcription contract accepts JSON and multipart, so the existing encoding difference alone is not a route gap. |
+| 2 | Batch lifecycle, preset management, and async media | 8 | Add batch results and cancellation, preset deletion and restoration, and image and speech job creation and retrieval. |
+| 3 | Guardrail policies and SCIM | 36 | Review the entitlement and authorization contracts for 33 guardrail policy and assignment operations and three SCIM organization-role mapping operations. |
+| Deferred | Credits | 6 | Leave the deprecated Coinbase route deferred. Review the five machine-payment operations independently before adding purchase support. |
+
+This comparison uses documented route presence. It does not validate request and
+response field parity, account entitlements, or live behavior.
+
 ## Repeat the comparison
 
 Save one official JSON snapshot, retain its digest with the audit, and run:

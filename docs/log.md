@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Refreshed endpoint coverage against the December 9 OpenAPI snapshot. Swift covers 143 of 198 operations and Zig covers 136.
+
 - Added private provider management guidance. The Swift SDK covers 143 of 146 operations in the October 31 inventory.
 
 - Added Vault intern connections guidance. The Swift SDK covers 138 of 146 operations in the October 31 inventory.

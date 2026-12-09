@@ -83,7 +83,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Alpha Extractions](docs/guides/resources.md#alpha-extractions) is supported.
 [Vault intern connections](docs/guides/resources.md#vault) are supported.
 [Private provider management](docs/guides/resources.md#private-providers) is supported.
-**Next in endpoint parity is refreshing the coverage inventory against the current OpenAPI spec.**
+**Next in endpoint parity is audio and rerank model discovery.**
+The [December 9 audit](docs/reference/sdk-parity.md#december-9-coverage-audit) records 143 of 198 current operations in Swift.
 The [retained Zig route review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes) records the intern and benchmark compatibility decisions.
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).

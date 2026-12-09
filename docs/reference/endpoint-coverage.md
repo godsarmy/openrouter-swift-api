@@ -25,23 +25,20 @@ separate from this dated OpenAPI inventory and does not change implemented statu
 
 ## Audit source and scope
 
-Endpoint inventory checked on **2026-10-31** against a fresh download of the
-official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
+Endpoint inventory checked on **2026-12-09** against the official OpenAPI
+specification. See the [cross-SDK audit](sdk-parity.md#december-9-coverage-audit)
+for the snapshot digest and tracker revisions.
 
 | Inventory | Unique method/path operations |
 |---|---:|
-| Listed in the current specification | 146 |
+| Listed in the current specification | 198 |
 | Current-spec operations implemented by the SDK | 143 |
-| Current-spec operations not implemented | 3 |
-| Additional SDK legacy operations absent from the specification | 1 |
+| Current-spec operations not implemented | 55 |
+| SDK legacy operations absent from the specification | 1 |
 
-The October 26 audit corrected 72 earlier omissions; this snapshot adds five
-private-provider operations and a private-endpoint parameter update. October 31
-adds alpha Extractions; the 13 guardrail routes are unchanged. See the
-[cross-SDK baseline](sdk-parity.md) for the snapshot digest and comparison method.
-Table statuses reflect subsequent SDK additions. Repeated summary/detail rows do
-not count as separate operations. Coverage is matched by **HTTP method and path**:
-`POST /files` upload does not implement `GET /files` listing.
+Repeated summary and detail rows count once. Coverage is matched by HTTP method
+and path. For example, `POST /files` upload does not implement `GET /files`.
+Older section headings identify when those routes first entered the tracker.
 
 This is an endpoint-presence audit, not a complete request/response field-parity
 or live authorization audit. Spec-listed alpha and specialized management APIs
@@ -389,7 +386,7 @@ availability, and server override before implementing it.
 | [x] | POST | `/analytics/query` | `queryAnalytics`; alias: `client.analytics.query` |
 | [x] | POST | `/api/alpha/decisions` | `createAlphaDecision`; alias: `client.alpha.decisions.create` |
 | [x] | POST | `/containers/{container_id}/files/{file_id}/promote` | `promoteContainerFile`; alias: `client.containers.files.promote` |
-| [ ] | POST | `/credits/coinbase` | `createCoinbaseCharge` |
+| [ ] | POST | `/credits/coinbase` | `createCoinbaseCharge`; deprecated by OpenRouter |
 | [x] | POST | `/external-users` | `createExternalUser`; alias: `client.externalUsers.create` |
 | [x] | POST | `/generation/feedback` | `submitGenerationFeedback`; alias `client.generations.submitFeedback`; [usage and retries](../guides/resources.md#generation-feedback) |
 | [x] | POST | `/oauth/token` | `exchangeOAuthToken`; alias: `client.oauth.exchangeToken` |
@@ -402,7 +399,6 @@ availability, and server override before implementing it.
 | [x] | POST | `/scim/sync-jobs` | `createSCIMSyncJob`; alias: `client.scim.createSyncJob` |
 | [x] | POST | `/systemone` | `createSystemOne`; alias: `client.systemOne.create` |
 | [x] | POST | `/vault/interns/{internId}/secrets/copy` | `copyVaultSecretsToIntern`; alias: `client.vault.copySecretsToIntern` |
-| [ ] | PUT | `/private-endpoints/{id}/pricing` | `updatePrivateEndpointPricing` |
 | [x] | PUT | `/vault/interns/{internId}/secrets/{name}` | `storeInternVaultSecret`; alias: `client.vault.storeInternSecret` |
 | [x] | PUT | `/vault/secrets/{name}` | `storeVaultSecret`; alias: `client.vault.storeSecret` |
 | [x] | PUT | `/workspaces/{workspace_ref}/budgets/{interval}` | `upsertWorkspaceBudget`; alias: `client.workspaces.upsertBudget` |
@@ -416,13 +412,71 @@ availability, and server override before implementing it.
 | [x] | GET | `/private-providers/{slug}` | `getPrivateProvider`; alias: `client.privateProviders.get` |
 | [x] | PATCH | `/private-providers/{slug}` | `updatePrivateProvider`; alias: `client.privateProviders.update` |
 | [x] | DELETE | `/private-providers/{slug}` | `deletePrivateProvider`; alias: `client.privateProviders.delete` |
-| [ ] | PUT | `/private-endpoints/{id}/parameters` | `updatePrivateEndpointParameters` |
 
 ## Additional operation in the October 31 snapshot
 
 | Status | Method | Path | Upstream operation ID |
 |---|---|---|---|
 | [x] | POST | `/api/alpha/extractions` | `createAlphaExtraction`; alias: `client.alpha.extractions.create` |
+
+## Additional gaps in the December 9 snapshot
+
+| Status | Method | Path | Upstream operation ID |
+|---|---|---|---|
+| [ ] | POST | `/audio/speech/jobs` | `createAudioSpeechJobs` |
+| [ ] | GET | `/audio/speech/jobs/{jobId}` | `listAudioSpeechJobs` |
+| [ ] | GET | `/audio/speech/models` | `listSpeechModels` |
+| [ ] | GET | `/audio/speech/models/{author}/{slug}` | `getSpeechModel` |
+| [ ] | GET | `/audio/transcriptions/models` | `listTranscriptionModels` |
+| [ ] | GET | `/audio/transcriptions/models/{author}/{slug}` | `getTranscriptionModel` |
+| [ ] | POST | `/batches/{id}/cancel` | `cancelBatch` |
+| [ ] | GET | `/batches/{id}/results` | `getBatchResults` |
+| [ ] | GET | `/credits/purchases` | `getCreditPurchasesSetupGuide` |
+| [ ] | POST | `/credits/purchases` | `createCreditsPurchases` |
+| [ ] | GET | `/credits/purchases/SKILL.md` | `listCreditsPurchasesSKILL.md` |
+| [ ] | GET | `/credits/purchases/setup` | `listCreditsPurchasesSetup` |
+| [ ] | GET | `/credits/purchases/{id}` | `listCreditsPurchases` |
+| [ ] | GET | `/guardrails/policies/account` | `listAccountPolicies` |
+| [ ] | POST | `/guardrails/policies/account` | `createAccountPolicy` |
+| [ ] | DELETE | `/guardrails/policies/account/{id}` | `deleteAccountPolicy` |
+| [ ] | PUT | `/guardrails/policies/account/{id}` | `updateAccountPolicy` |
+| [ ] | GET | `/guardrails/policies/assignments/api-keys/{hash}` | `getApiKeyPolicyAssignment` |
+| [ ] | PUT | `/guardrails/policies/assignments/api-keys/{hash}` | `changeApiKeyPolicyAssignment` |
+| [ ] | GET | `/guardrails/policies/assignments/members/{member_id}` | `getMemberPolicyAssignment` |
+| [ ] | PUT | `/guardrails/policies/assignments/members/{member_id}` | `changeMemberPolicyAssignment` |
+| [ ] | GET | `/guardrails/policies/assignments/scim-groups` | `listScimGroupPolicyAssignments` |
+| [ ] | GET | `/guardrails/policies/assignments/scim-groups/{mapping_id}` | `getScimGroupPolicyAssignment` |
+| [ ] | PATCH | `/guardrails/policies/assignments/scim-groups/{mapping_id}` | `updateScimGroupPolicyAssignment` |
+| [ ] | DELETE | `/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs` | `deleteScimGroupPolicyOptOut` |
+| [ ] | GET | `/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs` | `listScimGroupPolicyOptOuts` |
+| [ ] | GET | `/guardrails/policies/budget` | `listBudgetPolicies` |
+| [ ] | POST | `/guardrails/policies/budget` | `createBudgetPolicy` |
+| [ ] | DELETE | `/guardrails/policies/budget/{id}` | `deleteBudgetPolicy` |
+| [ ] | GET | `/guardrails/policies/budget/{id}` | `getBudgetPolicy` |
+| [ ] | PUT | `/guardrails/policies/budget/{id}` | `updateBudgetPolicy` |
+| [ ] | GET | `/guardrails/policies/capacity` | `listCapacityPolicies` |
+| [ ] | POST | `/guardrails/policies/capacity` | `createCapacityPolicy` |
+| [ ] | DELETE | `/guardrails/policies/capacity/{id}` | `deleteCapacityPolicy` |
+| [ ] | GET | `/guardrails/policies/capacity/{id}` | `getCapacityPolicy` |
+| [ ] | PUT | `/guardrails/policies/capacity/{id}` | `updateCapacityPolicy` |
+| [ ] | GET | `/guardrails/policies/model-availability` | `listModelAvailabilityPolicies` |
+| [ ] | POST | `/guardrails/policies/model-availability` | `createModelAvailabilityPolicy` |
+| [ ] | DELETE | `/guardrails/policies/model-availability/{id}` | `deleteModelAvailabilityPolicy` |
+| [ ] | GET | `/guardrails/policies/model-availability/{id}` | `getModelAvailabilityPolicy` |
+| [ ] | PUT | `/guardrails/policies/model-availability/{id}` | `updateModelAvailabilityPolicy` |
+| [ ] | GET | `/guardrails/policies/moderation` | `listModerationPolicies` |
+| [ ] | POST | `/guardrails/policies/moderation` | `createModerationPolicy` |
+| [ ] | DELETE | `/guardrails/policies/moderation/{id}` | `deleteModerationPolicy` |
+| [ ] | GET | `/guardrails/policies/moderation/{id}` | `getModerationPolicy` |
+| [ ] | PUT | `/guardrails/policies/moderation/{id}` | `updateModerationPolicy` |
+| [ ] | POST | `/images/jobs` | `createImagesJobs` |
+| [ ] | GET | `/images/jobs/{jobId}` | `listImagesJobs` |
+| [ ] | DELETE | `/presets/{slug}` | `deletePreset` |
+| [ ] | POST | `/presets/{slug}/restore` | `restorePreset` |
+| [ ] | GET | `/rerank/models` | `listRerankModels` |
+| [ ] | GET | `/scim/organization-role-mappings` | `listScimOrganizationRoleMappings` |
+| [ ] | POST | `/scim/organization-role-mappings` | `createScimOrganizationRoleMapping` |
+| [ ] | DELETE | `/scim/organization-role-mappings/{id}` | `deleteScimOrganizationRoleMapping` |
 
 ## Notes
 
@@ -433,10 +487,10 @@ availability, and server override before implementing it.
 - Vault secret management follows the December 5 contract review. See [Vault](../guides/resources.md#vault).
 - Container files follow the December 4 contract review. See [cursor handling, binary downloads, and promotion](../guides/resources.md#container-files).
 - SCIM group listing, workspace mappings, and sync jobs follow the December 4 contract review. See [SCIM](../guides/resources.md#scim).
-- Private endpoints follow the December 1 contract review. The Swift pricing helper uses `PATCH /private-endpoints/{id}`. The dated standalone PUT pricing and parameter routes remain unchecked. See [private endpoints](../guides/resources.md#private-endpoints).
-- Server-tool list/get use a focused November 4 contract review, including engine pricing, schemas, API-format filtering, and native models; see [server-tool catalog](../guides/server-tools.md). The full inventory above remains dated October 31.
+- Private endpoints follow the December 1 contract review. The Swift pricing helper uses `PATCH /private-endpoints/{id}`. The standalone PUT pricing and parameter paths appeared in the October inventory and are absent from the December 9 snapshot. See [private endpoints](../guides/resources.md#private-endpoints).
+- Server-tool list/get use a focused November 4 contract review, including engine pricing, schemas, API-format filtering, and native models; see [server-tool catalog](../guides/server-tools.md).
 
-- External-user lifecycle support uses the dated snapshot above, reviewed on November 3; no newly retrieved snapshot was validated. See [external-user registrations](../guides/external-users.md) for ID constraints, inactive filtering, reactivation, and no-content deletion.
+- External-user lifecycle support uses the October 31 snapshot, reviewed on November 3. See [external-user registrations](../guides/external-users.md) for ID constraints, inactive filtering, reactivation, and no-content deletion.
 - Update the status checkbox and SDK notes when implementing a new endpoint.
 - Keep public method names and resource aliases in sync with the family extensions in `Sources/OpenRouter/Public/Client/`.
 - OpenRouter-specific request features implemented inside existing endpoints, such as provider routing, reasoning, web search options, response caching, multimodal content parts, and fallback helpers, are not tracked as separate endpoints here.
