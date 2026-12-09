@@ -82,7 +82,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [System One and alpha Decisions](docs/guides/resources.md#decisions) are supported.
 [Alpha Extractions](docs/guides/resources.md#alpha-extractions) is supported.
 [Vault intern connections](docs/guides/resources.md#vault) are supported.
-**Next in endpoint parity is private provider management.**
+[Private provider management](docs/guides/resources.md#private-providers) is supported.
+**Next in endpoint parity is refreshing the coverage inventory against the current OpenAPI spec.**
 The [retained Zig route review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes) records the intern and benchmark compatibility decisions.
 Broader pagination helpers are secondary to closing
 API gaps. See the [shared snapshot baseline](docs/reference/sdk-parity.md).

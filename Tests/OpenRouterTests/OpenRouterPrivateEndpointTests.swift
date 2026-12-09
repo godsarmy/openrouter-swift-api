@@ -96,6 +96,38 @@ final class OpenRouterPrivateEndpointTests: XCTestCase {
     }
   }
 
+  func testPrivateProviderLifecycle() async throws {
+    let providers = client().privateProviders
+    let slug = "a/b?#%雪"
+    let listed = try await providers.list()
+    XCTAssertEqual(listed.data.first?.slug, "acme")
+    XCTAssertNil(listed.data.first?.baseURL)
+
+    let created = try await providers.create(.init(name: "Acme"))
+    XCTAssertEqual(created.data.name, "Acme")
+    let fetched = try await providers.get(slug: slug)
+    XCTAssertEqual(fetched.data.slug, "acme")
+    let updated = try await providers.update(
+      slug: slug, .init(displayName: "Acme Inference", baseURL: "https://inference.example.com/v1"))
+    XCTAssertEqual(updated.data.displayName, "Acme Inference")
+    XCTAssertEqual(updated.data.baseURL, "https://inference.example.com/v1")
+    let deleted = try await providers.delete(slug: slug)
+    XCTAssertEqual(deleted.data.slug, "acme")
+
+    do {
+      _ = try await providers.delete(slug: "in-use")
+      XCTFail("Expected a conflict")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error.statusCode, 409)
+    }
+    do {
+      _ = try await client(key: nil).privateProviders.list()
+      XCTFail("Expected a missing management key")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error, .missingAPIKey)
+    }
+  }
+
   private func client(key: String? = "management-key") -> OpenRouterClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [PrivateEndpointOfflineProtocol.self]
@@ -120,7 +152,10 @@ private final class PrivateEndpointOfflineProtocol: URLProtocol {
       let body = try requestBody()
       let status: Int
       let json: String
-      if let scenario = request.value(forHTTPHeaderField: "X-Scenario") {
+      if path.hasPrefix("/api/v1/private-providers") {
+        XCTAssertNil(components.query)
+        (status, json) = try providerResponse(path: path, body: body)
+      } else if let scenario = request.value(forHTTPHeaderField: "X-Scenario") {
         status = scenario == "forbidden" ? 403 : 422
         let error = #""error":{"code":\#(status),"message":"Request failed"}"#
         if scenario == "draft" || scenario == "no-validation" {
@@ -185,6 +220,40 @@ private final class PrivateEndpointOfflineProtocol: URLProtocol {
       client?.urlProtocolDidFinishLoading(self)
     } catch {
       client?.urlProtocol(self, didFailWithError: error)
+    }
+  }
+
+  private func providerResponse(path: String, body: [String: Any]) throws -> (Int, String) {
+    let root = "/api/v1/private-providers"
+    let item = root + "/a%2Fb%3F%23%25%E9%9B%AA"
+    let provider =
+      #"{"name":"Acme","slug":"acme","display_name":"Acme","base_url":null,"created_at":"now"}"#
+    switch (request.httpMethod, path) {
+    case ("GET", root):
+      return (200, #"{"data":[\#(provider)]}"#)
+    case ("POST", root):
+      XCTAssertEqual(body as? [String: String], ["name": "Acme"])
+      return (201, #"{"data":\#(provider)}"#)
+    case ("GET", item):
+      return (200, #"{"data":\#(provider)}"#)
+    case ("PATCH", item):
+      XCTAssertEqual(
+        body as? [String: String],
+        [
+          "display_name": "Acme Inference", "base_url": "https://inference.example.com/v1",
+        ])
+      return (
+        200,
+        #"{"data":{"name":"Acme","slug":"acme","display_name":"Acme Inference","base_url":"https://inference.example.com/v1","created_at":"now"}}"#
+      )
+    case ("DELETE", item):
+      XCTAssertTrue(body.isEmpty)
+      return (200, #"{"data":{"slug":"acme"}}"#)
+    case ("DELETE", root + "/in-use"):
+      return (409, #"{"error":{"code":409,"message":"Provider still in use"}}"#)
+    default:
+      XCTFail("Unexpected private provider request")
+      throw URLError(.badURL)
     }
   }
 

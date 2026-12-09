@@ -47,7 +47,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. A fresh coverage audit is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -72,8 +72,10 @@ diagnostics and document destructive operations and retry behavior.
   with the alpha server path resolved separately. [Usage](docs/guides/resources.md#decisions).
 - [x] **Alpha Extractions:** typed fields and answers with shared alpha URL
   resolution. [Usage](docs/guides/resources.md#alpha-extractions).
-- [ ] **Private provider management:** verify the current contract for listing,
-  creating, reading, updating, and deleting private providers.
+- [x] **Private provider management:** list, create, get, update, and delete.
+  [Usage](docs/guides/resources.md#private-providers).
+- [ ] **Coverage audit:** compare Swift and Zig against a fresh OpenAPI snapshot
+  and prioritize gaps that remain in the current contract.
 - [x] **Retained Zig routes:** defer the intern surface in Swift pending a
   confirmed upstream contract. Use unified benchmarks in both SDKs.
   [December 8 review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes).

@@ -108,6 +108,26 @@ The dataset uses CC BY 4.0. When quoting or republishing it, credit OpenRouter
 (openrouter.ai/apps) and include the timestamp from `response.meta.asOf`.
 [OpenRouter OpenAPI specification](https://openrouter.ai/openapi.json)
 
+## Private providers
+
+Use an organization management key with the private endpoints entitlement.
+Create an organization-private provider and pass its slug as `providerSlug`
+when creating private endpoints for it.
+
+```swift
+let provider = try await client.privateProviders.create(
+  .init(name: "Acme Inference", baseURL: "https://inference.example.com/v1"))
+let slug = provider.data.slug
+let updated = try await client.privateProviders.update(
+  slug: slug, .init(displayName: "Acme Production"))
+```
+
+The provider's base URL is optional and acts as the default for its endpoints.
+Update requests can change the display name or base URL. Omit a field to leave
+it unchanged and supply at least one change. The name and slug are immutable.
+Deletion returns the deleted slug. If private endpoints still use the
+provider, OpenRouter returns HTTP 409.
+
 ## Private endpoints
 
 Use an organization management key with the Private Endpoints Enterprise add-on.

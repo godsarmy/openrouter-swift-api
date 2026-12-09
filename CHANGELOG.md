@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Private provider management with typed create, update, and delete responses.
+
 - Vault intern connection listing with typed routing metadata.
 
 - Alpha Extractions with typed fields and answers, image and PDF assets, and shared alpha URL routing.

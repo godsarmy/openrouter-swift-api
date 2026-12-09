@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Added private provider management guidance. The Swift SDK covers 143 of 146 operations in the October 31 inventory.
+
 - Added Vault intern connections guidance. The Swift SDK covers 138 of 146 operations in the October 31 inventory.
 
 ## 2026-12-08

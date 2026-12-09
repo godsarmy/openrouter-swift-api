@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 138 |
-| Current-spec operations not implemented | 8 |
+| Current-spec operations implemented by the SDK | 143 |
+| Current-spec operations not implemented | 3 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -411,11 +411,11 @@ availability, and server override before implementing it.
 
 | Status | Method | Path | Upstream operation ID |
 |---|---|---|---|
-| [ ] | GET | `/private-providers` | `listPrivateProviders` |
-| [ ] | POST | `/private-providers` | `createPrivateProvider` |
-| [ ] | GET | `/private-providers/{slug}` | `getPrivateProvider` |
-| [ ] | PATCH | `/private-providers/{slug}` | `updatePrivateProvider` |
-| [ ] | DELETE | `/private-providers/{slug}` | `deletePrivateProvider` |
+| [x] | GET | `/private-providers` | `listPrivateProviders`; alias: `client.privateProviders.list` |
+| [x] | POST | `/private-providers` | `createPrivateProvider`; alias: `client.privateProviders.create` |
+| [x] | GET | `/private-providers/{slug}` | `getPrivateProvider`; alias: `client.privateProviders.get` |
+| [x] | PATCH | `/private-providers/{slug}` | `updatePrivateProvider`; alias: `client.privateProviders.update` |
+| [x] | DELETE | `/private-providers/{slug}` | `deletePrivateProvider`; alias: `client.privateProviders.delete` |
 | [ ] | PUT | `/private-endpoints/{id}/parameters` | `updatePrivateEndpointParameters` |
 
 ## Additional operation in the October 31 snapshot
