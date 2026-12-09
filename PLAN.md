@@ -42,14 +42,14 @@ to repeat the route comparison.
   upload. Check the current official contract, not whichever SDK was implemented first.
 - [ ] Track common upstream gaps, not just differences: neither SDK implements
   `GET /vault/interns/{internId}/connections`, listed in Swift's dated spec
-  inventory and acknowledged as missing in Zig's coverage. Reconfirm its contract
-  and availability in the shared snapshot before scheduling implementation.
+  inventory and acknowledged as missing in Zig's coverage. The December 8 snapshot still lists it. Implement this route next,
+  using the current connections and routing metadata contract.
 
 ## Remaining Swift endpoint families
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections is next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -72,8 +72,8 @@ diagnostics and document destructive operations and retry behavior.
   [Workload identity usage](docs/guides/resources.md#oauth-workload-identity).
 - [x] **System One / alpha Decisions:** typed questions and answers on both routes,
   with the alpha server path resolved separately. [Usage](docs/guides/resources.md#decisions).
-- [ ] **Alpha Extractions:** add typed fields and extraction results, reusing
-  alpha URL resolution and verifying the current request and response contract.
+- [x] **Alpha Extractions:** typed fields and answers with shared alpha URL
+  resolution. [Usage](docs/guides/resources.md#alpha-extractions).
 - [x] **Retained Zig routes:** defer the intern surface in Swift pending a
   confirmed upstream contract. Use unified benchmarks in both SDKs.
   [December 8 review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes).

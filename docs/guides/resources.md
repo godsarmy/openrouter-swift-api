@@ -271,6 +271,32 @@ custom API base or per-request override, end the base path in `/v1` so the SDK
 can resolve its sibling `/alpha/decisions` route while preserving any proxy
 prefix.
 
+## Alpha Extractions
+
+Use `client.alpha.extractions.create` to extract named values from text or
+image and PDF assets. Field types include text, numbers, dates, times,
+durations, lists, estimates, and forecasts. The response maps names to typed
+answers and can return a null value for an undetermined field.
+
+```swift
+let request = ExtractionsRequest(
+  model: modelID,
+  fields: [
+    "invoice_date": .date(),
+    "total": .number(decimals: 2, instructions: "Extract the amount due")
+  ],
+  state: invoiceText)
+let result = try await client.alpha.extractions.create(request)
+if case .number(let answer)? = result.answers["total"], let total = answer.value {
+  print(total)
+}
+```
+
+For image or PDF input, provide named `ExtractionAsset` values with Base64
+data and the matching format. When supplied, text spans use Unicode code-point
+offsets. The alpha route uses the same custom base URL rules as
+[Decisions](#decisions).
+
 ## Session costs
 
 Use any valid OpenRouter API key to read the weekly refreshed median USD

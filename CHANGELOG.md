@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Alpha Extractions with typed fields and answers, image and PDF assets, and shared alpha URL routing.
+
 - System One and alpha Decisions with typed questions, answers, and multimodal image assets.
 
 - Public OAuth signing keys and RFC 8693 workload identity token exchange.

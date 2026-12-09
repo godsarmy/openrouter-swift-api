@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- Added alpha Extractions usage and proxy routing guidance. The Swift SDK covers 137 of 146 operations in the October 31 inventory.
+
 - Recorded the retained Zig intern and benchmark route review and scheduled alpha Extractions next.
 
 ## 2026-12-07

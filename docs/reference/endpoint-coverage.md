@@ -31,8 +31,8 @@ official OpenAPI specification (OpenAPI 3.1.0, `info.version: 1.0.0`).
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 146 |
-| Current-spec operations implemented by the SDK | 136 |
-| Current-spec operations not implemented | 10 |
+| Current-spec operations implemented by the SDK | 137 |
+| Current-spec operations not implemented | 9 |
 | Additional SDK legacy operations absent from the specification | 1 |
 
 The October 26 audit corrected 72 earlier omissions; this snapshot adds five
@@ -422,7 +422,7 @@ availability, and server override before implementing it.
 
 | Status | Method | Path | Upstream operation ID |
 |---|---|---|---|
-| [ ] | POST | `/api/alpha/extractions` | `createApiAlphaExtractions`; alpha server override, not implemented |
+| [x] | POST | `/api/alpha/extractions` | `createAlphaExtraction`; alias: `client.alpha.extractions.create` |
 
 ## Notes
 
