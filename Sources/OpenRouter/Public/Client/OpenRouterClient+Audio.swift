@@ -31,10 +31,68 @@ extension OpenRouterClient {
     )
   }
 
+  public func listSpeechModels(options: RequestOptions? = nil) async throws
+    -> AudioDiscoveryResponse
+  {
+    try await transport.get(
+      path: "audio/speech/models", responseType: AudioDiscoveryResponse.self,
+      requiresAPIKey: false, options: options)
+  }
+
+  public func getSpeechModel(
+    author: String, slug: String, options: RequestOptions? = nil
+  ) async throws -> AudioDiscoveryModel {
+    try await transport.get(
+      path: .preEscaped(
+        "audio/speech/models/\(escapePathSegment(author))/\(escapePathSegment(slug))"),
+      responseType: AudioDiscoveryModel.self, requiresAPIKey: false, options: options)
+  }
+
+  public func listTranscriptionModels(options: RequestOptions? = nil) async throws
+    -> AudioDiscoveryResponse
+  {
+    try await transport.get(
+      path: "audio/transcriptions/models", responseType: AudioDiscoveryResponse.self,
+      requiresAPIKey: false, options: options)
+  }
+
+  public func getTranscriptionModel(
+    author: String, slug: String, options: RequestOptions? = nil
+  ) async throws -> AudioDiscoveryModel {
+    try await transport.get(
+      path: .preEscaped(
+        "audio/transcriptions/models/\(escapePathSegment(author))/\(escapePathSegment(slug))"),
+      responseType: AudioDiscoveryModel.self, requiresAPIKey: false, options: options)
+  }
+
   public var audio: AudioResource { AudioResource(client: self) }
 
   public struct AudioResource: Sendable {
     fileprivate let client: OpenRouterClient
+
+    public func listSpeechModels(options: RequestOptions? = nil) async throws
+      -> AudioDiscoveryResponse
+    {
+      try await client.listSpeechModels(options: options)
+    }
+
+    public func getSpeechModel(
+      author: String, slug: String, options: RequestOptions? = nil
+    ) async throws -> AudioDiscoveryModel {
+      try await client.getSpeechModel(author: author, slug: slug, options: options)
+    }
+
+    public func listTranscriptionModels(options: RequestOptions? = nil) async throws
+      -> AudioDiscoveryResponse
+    {
+      try await client.listTranscriptionModels(options: options)
+    }
+
+    public func getTranscriptionModel(
+      author: String, slug: String, options: RequestOptions? = nil
+    ) async throws -> AudioDiscoveryModel {
+      try await client.getTranscriptionModel(author: author, slug: slug, options: options)
+    }
 
     public func speech(
       _ request: AudioSpeechRequest,

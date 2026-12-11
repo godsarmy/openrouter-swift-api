@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 143 |
-| Current-spec operations not implemented | 55 |
+| Current-spec operations implemented by the SDK | 148 |
+| Current-spec operations not implemented | 50 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -419,16 +419,16 @@ availability, and server override before implementing it.
 |---|---|---|---|
 | [x] | POST | `/api/alpha/extractions` | `createAlphaExtraction`; alias: `client.alpha.extractions.create` |
 
-## Additional gaps in the December 9 snapshot
+## Additional operations in the December 9 snapshot
 
 | Status | Method | Path | Upstream operation ID |
 |---|---|---|---|
 | [ ] | POST | `/audio/speech/jobs` | `createAudioSpeechJobs` |
 | [ ] | GET | `/audio/speech/jobs/{jobId}` | `listAudioSpeechJobs` |
-| [ ] | GET | `/audio/speech/models` | `listSpeechModels` |
-| [ ] | GET | `/audio/speech/models/{author}/{slug}` | `getSpeechModel` |
-| [ ] | GET | `/audio/transcriptions/models` | `listTranscriptionModels` |
-| [ ] | GET | `/audio/transcriptions/models/{author}/{slug}` | `getTranscriptionModel` |
+| [x] | GET | `/audio/speech/models` | `listSpeechModels`; alias: `client.audio.listSpeechModels` |
+| [x] | GET | `/audio/speech/models/{author}/{slug}` | `getSpeechModel`; alias: `client.audio.getSpeechModel` |
+| [x] | GET | `/audio/transcriptions/models` | `listTranscriptionModels`; alias: `client.audio.listTranscriptionModels` |
+| [x] | GET | `/audio/transcriptions/models/{author}/{slug}` | `getTranscriptionModel`; alias: `client.audio.getTranscriptionModel` |
 | [ ] | POST | `/batches/{id}/cancel` | `cancelBatch` |
 | [ ] | GET | `/batches/{id}/results` | `getBatchResults` |
 | [ ] | GET | `/credits/purchases` | `getCreditPurchasesSetupGuide` |
@@ -473,7 +473,7 @@ availability, and server override before implementing it.
 | [ ] | GET | `/images/jobs/{jobId}` | `listImagesJobs` |
 | [ ] | DELETE | `/presets/{slug}` | `deletePreset` |
 | [ ] | POST | `/presets/{slug}/restore` | `restorePreset` |
-| [ ] | GET | `/rerank/models` | `listRerankModels` |
+| [x] | GET | `/rerank/models` | `listRerankModels`; alias: `client.rerank.listModels` |
 | [ ] | GET | `/scim/organization-role-mappings` | `listScimOrganizationRoleMappings` |
 | [ ] | POST | `/scim/organization-role-mappings` | `createScimOrganizationRoleMapping` |
 | [ ] | DELETE | `/scim/organization-role-mappings/{id}` | `deleteScimOrganizationRoleMapping` |

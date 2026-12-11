@@ -46,7 +46,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is implemented. Batch results and cancellation are next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -74,7 +74,7 @@ diagnostics and document destructive operations and retry behavior.
 - [x] **Private provider management:** list, create, get, update, and delete.
   [Usage](docs/guides/resources.md#private-providers).
 - [x] **Coverage audit:** [December 9 Swift and Zig comparison](docs/reference/sdk-parity.md#december-9-coverage-audit).
-- [ ] **Audio and rerank discovery:** add speech and transcription model list
+- [x] **Audio and rerank discovery:** speech and transcription model list
   and detail routes and the rerank model list.
 - [ ] **Batch lifecycle, presets, and async media:** add batch results and
   cancellation, preset deletion and restoration, and async image and speech jobs.

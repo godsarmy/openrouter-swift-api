@@ -21,6 +21,25 @@ With a [configured client](../getting-started/quick-start.md):
 **Video downloads buffer the complete file in memory.** For large downloads,
 prefer the completed job's unsigned URLs.
 
+## Audio and rerank model discovery
+
+The public speech and transcription catalogs list available models, their merged
+capabilities, and the capabilities of each provider endpoint. Inspect the
+provider endpoint when a particular combination of inputs or parameters matters.
+The detail methods take the model author and slug separately.
+
+```swift
+let speech = try await client.audio.listSpeechModels()
+let transcription = try await client.audio.listTranscriptionModels()
+let rerank = try await client.rerank.listModels(offset: 0, limit: 20)
+```
+
+Use `getSpeechModel(author:slug:)` or `getTranscriptionModel(author:slug:)` on
+`client.audio` for one model. Audio discovery sends no Authorization header.
+Rerank discovery uses the client's API key and returns `totalCount` and
+`links.next` for pagination. Modality descriptors preserve the original JSON
+alongside named capability maps.
+
 ## Image-model discovery
 
 Use normal API-key authentication to discover image models and their provider

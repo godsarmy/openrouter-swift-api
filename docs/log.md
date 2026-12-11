@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-10
+
+- Added audio catalog and rerank discovery guidance. Swift covers 148 of 198 operations in the December 9 inventory.
+
 ## 2026-12-09
 
 - Refreshed endpoint coverage against the December 9 OpenAPI snapshot. Swift covers 143 of 198 operations and Zig covers 136.
