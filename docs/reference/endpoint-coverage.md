@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 148 |
-| Current-spec operations not implemented | 50 |
+| Current-spec operations implemented by the SDK | 150 |
+| Current-spec operations not implemented | 48 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -429,8 +429,8 @@ availability, and server override before implementing it.
 | [x] | GET | `/audio/speech/models/{author}/{slug}` | `getSpeechModel`; alias: `client.audio.getSpeechModel` |
 | [x] | GET | `/audio/transcriptions/models` | `listTranscriptionModels`; alias: `client.audio.listTranscriptionModels` |
 | [x] | GET | `/audio/transcriptions/models/{author}/{slug}` | `getTranscriptionModel`; alias: `client.audio.getTranscriptionModel` |
-| [ ] | POST | `/batches/{id}/cancel` | `cancelBatch` |
-| [ ] | GET | `/batches/{id}/results` | `getBatchResults` |
+| [x] | POST | `/batches/{id}/cancel` | `cancelBatch`; alias: `client.batches.cancel` |
+| [x] | GET | `/batches/{id}/results` | `getBatchResults`; alias: `client.batches.results` |
 | [ ] | GET | `/credits/purchases` | `getCreditPurchasesSetupGuide` |
 | [ ] | POST | `/credits/purchases` | `createCreditsPurchases` |
 | [ ] | GET | `/credits/purchases/SKILL.md` | `listCreditsPurchasesSKILL.md` |

@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Added paginated batch results and cancellation guidance. Swift covers 150 of 198 operations in the December 9 inventory.
+
 - Added audio catalog and rerank discovery guidance. Swift covers 148 of 198 operations in the December 9 inventory.
 
 ## 2026-12-09

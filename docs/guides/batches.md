@@ -128,6 +128,27 @@ after which retrieval returns HTTP 410. `expiresAt` is instead the assigned
 provider's processing deadline: it may exceed 24 hours or be null, and is not the
 result-retention deadline.
 
+## Paginated results
+
+For a finished batch, call `client.batches.results(id:limit:cursor:)` to fetch
+normalized result rows. Pass each page's `nextCursor` to the next request
+while `hasMore` is true. The first request omits the cursor. Results preserve
+each response body as JSON, and a row can carry an error independently of the
+page's HTTP status. OpenRouter documents a 30-day artifact retention window.
+
+## Cancellation
+
+Call `client.batches.cancel(id:)` to ask the provider to stop a running batch.
+Cancellation is enabled per organization. The returned batch can still be
+`in_progress`. Poll `client.batches.get(id:)` until it reaches `cancelled`,
+`completed`, `failed`, or `expired`. A cancellation request for a terminal
+batch returns HTTP 409.
+
+Completed requests can still be billed. For cancelled OpenAI batches, OpenRouter
+can expose rows the provider already completed. Other providers' cancelled
+batches return no normalized rows. If the provider wrote to your own storage,
+the batch snapshot can still include the output location in its raw payload.
+
 ## Delete a terminal batch
 
 **Deletion is irreversible and is not cancellation.** It removes a terminal job

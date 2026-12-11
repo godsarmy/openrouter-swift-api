@@ -313,3 +313,18 @@ public struct BatchListResponse: Codable, Sendable, Equatable {
 
   public func encode(to encoder: Encoder) throws { try rawPayload.encode(to: encoder) }
 }
+
+/// One page of normalized batch results.
+public struct BatchResultsPageResponse: Decodable, Sendable, Equatable {
+  public let object: String
+  public let data: [BatchResult]
+  public let hasMore: Bool
+  /// Pass this opaque value as the cursor for the next page.
+  public let nextCursor: String?
+
+  private enum CodingKeys: String, CodingKey {
+    case object, data
+    case hasMore = "has_more"
+    case nextCursor = "next_cursor"
+  }
+}

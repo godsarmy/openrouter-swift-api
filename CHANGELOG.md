@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Cursor-paginated batch results and provider cancellation requests.
+
 - Speech and transcription model catalogs and detail endpoints, plus paginated rerank model discovery.
 
 ## 0.8.0 - 2026-12-09

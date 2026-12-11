@@ -84,7 +84,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Vault intern connections](docs/guides/resources.md#vault) are supported.
 [Private provider management](docs/guides/resources.md#private-providers) is supported.
 [Audio and rerank model discovery](docs/guides/media.md#audio-and-rerank-model-discovery) is supported.
-**Next in endpoint parity is batch results and cancellation.**
+[Batch results and cancellation](docs/guides/batches.md#paginated-results) are supported.
+**Next in endpoint parity is preset deletion and restoration.**
 The [December 9 audit](docs/reference/sdk-parity.md#december-9-coverage-audit) records 143 of 198 current operations in Swift.
 The [retained Zig route review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes) records the intern and benchmark compatibility decisions.
 Broader pagination helpers are secondary to closing

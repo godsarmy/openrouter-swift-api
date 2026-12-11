@@ -38,6 +38,25 @@ extension OpenRouterClient {
       options: options)
   }
 
+  /// Retrieves one page of normalized results for a finished batch.
+  public func getBatchResults(
+    id: String, limit: Int? = nil, cursor: String? = nil, options: RequestOptions? = nil
+  ) async throws -> BatchResultsPageResponse {
+    var queryItems: [URLQueryItem] = []
+    if let limit { queryItems.append(.init(name: "limit", value: String(limit))) }
+    if let cursor { queryItems.append(.init(name: "cursor", value: cursor)) }
+    return try await transport.get(
+      path: .preEscaped("batches/\(escapePathSegment(id))/results"), queryItems: queryItems,
+      responseType: BatchResultsPageResponse.self, options: options)
+  }
+
+  /// Requests cancellation and returns the current batch state. Poll for a terminal status.
+  public func cancelBatch(id: String, options: RequestOptions? = nil) async throws -> BatchObject {
+    try await transport.post(
+      path: .preEscaped("batches/\(escapePathSegment(id))/cancel"),
+      responseType: BatchObject.self, options: options)
+  }
+
   /// Irreversibly purges a terminal batch's requests and results; this is not cancellation.
   /// Billing and audit records are not erased. The server checks eligibility without a client
   /// status preflight (which would race with deletion). Default retries remain disabled.
@@ -72,6 +91,17 @@ extension OpenRouterClient {
 
     public func get(id: String, options: RequestOptions? = nil) async throws -> BatchObject {
       try await client.getBatch(id: id, options: options)
+    }
+
+    public func results(
+      id: String, limit: Int? = nil, cursor: String? = nil, options: RequestOptions? = nil
+    ) async throws -> BatchResultsPageResponse {
+      try await client.getBatchResults(id: id, limit: limit, cursor: cursor, options: options)
+    }
+
+    /// Requests cancellation and returns the current batch state.
+    public func cancel(id: String, options: RequestOptions? = nil) async throws -> BatchObject {
+      try await client.cancelBatch(id: id, options: options)
     }
 
     /// Irreversibly purges terminal batch requests/results, not billing or audit records.

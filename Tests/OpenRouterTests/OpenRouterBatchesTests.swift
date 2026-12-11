@@ -78,6 +78,36 @@ final class OpenRouterBatchesTests: XCTestCase {
     }
   }
 
+  func testResultsPaginationAndPerRowErrors() async throws {
+    let client = client()
+    let id = "a/b?#%雪"
+    let first = try await client.batches.results(id: id)
+    XCTAssertTrue(first.hasMore)
+    XCTAssertEqual(first.data.first?.response?.body, .object(["text": .string("hello")]))
+    let cursor = try XCTUnwrap(first.nextCursor)
+    let next = try await client.getBatchResults(id: id, limit: 1, cursor: cursor)
+    XCTAssertFalse(next.hasMore)
+    XCTAssertNil(next.nextCursor)
+    XCTAssertNil(next.data.first?.response)
+    XCTAssertEqual(next.data.first?.error?.message, "failed row")
+  }
+
+  func testCancelReturnsCurrentStatusAndPreservesAPIErrors() async throws {
+    let client = client()
+    let id = "a/b?#%雪"
+    let batch = try await client.batches.cancel(id: id)
+    XCTAssertEqual(batch.status, "in_progress")
+    for status in [403, 409] {
+      do {
+        _ = try await client.cancelBatch(
+          id: id, options: .init(extraHeaders: ["X-Status": String(status)]))
+        XCTFail("Expected cancellation error")
+      } catch let error as OpenRouterError {
+        XCTAssertEqual(error.statusCode, status)
+      }
+    }
+  }
+
   func testFailedBatchIsSuccessfulHTTPResponse() async throws {
     let batch = try await client().getBatch(
       id: "failed", options: .init(extraHeaders: ["X-Failed": "yes"]))
@@ -161,6 +191,51 @@ private final class BatchURLProtocol: URLProtocol {
       let components = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false))
       XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer batch-key")
       XCTAssertNil(components.fragment)
+      let scopedPath = "/api/v1/batches/a%2Fb%3F%23%25%E9%9B%AA"
+      if components.percentEncodedPath == scopedPath + "/results" {
+        XCTAssertEqual(request.httpMethod, "GET")
+        if components.query == nil {
+          try respond(
+            url: url, status: 200,
+            payload: """
+              {"object":"list","data":[{"id":"row","custom_id":"one","error":null,
+               "response":{"status_code":200,"request_id":null,"body":{"text":"hello"}}}],
+               "has_more":true,"next_cursor":"a+/#雪"}
+              """)
+        } else {
+          XCTAssertEqual(
+            components.queryItems,
+            [
+              .init(name: "limit", value: "1"), .init(name: "cursor", value: "a+/#雪"),
+            ])
+          XCTAssertTrue(components.percentEncodedQuery?.contains("%2B") == true)
+          try respond(
+            url: url, status: 200,
+            payload: """
+              {"object":"list","data":[{"id":"row2","custom_id":"two","response":null,
+               "error":{"type":"server_error","message":"failed row","param":null}}],
+               "has_more":false,"next_cursor":null}
+              """)
+        }
+        return
+      }
+      if components.percentEncodedPath == scopedPath + "/cancel" {
+        XCTAssertEqual(request.httpMethod, "POST")
+        XCTAssertNil(components.query)
+        XCTAssertNil(request.httpBody)
+        XCTAssertNil(request.httpBodyStream)
+        let status = request.value(forHTTPHeaderField: "X-Status").flatMap(Int.init) ?? 200
+        let payload =
+          status == 200
+          ? """
+          {"id":"batch_1","object":"batch","endpoint":"/v1/chat/completions","model":"provider/model",
+           "completion_window":"24h","status":"in_progress","created_at":1,
+           "request_counts":{"total":1,"completed":0,"failed":0}}
+          """
+          : #"{"error":{"code":\#(status),"message":"Cancellation rejected"}}"#
+        try respond(url: url, status: status, payload: payload)
+        return
+      }
       let isPost = request.httpMethod == "POST"
       let isList = !isPost && components.path.hasSuffix("/batches")
       if isPost {
@@ -258,14 +333,18 @@ private final class BatchURLProtocol: URLProtocol {
       } else {
         payload = batch
       }
-      let response = try XCTUnwrap(
-        HTTPURLResponse(
-          url: url, statusCode: status, httpVersion: nil,
-          headerFields: ["Content-Type": "application/json"]))
-      self.client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-      self.client?.urlProtocol(self, didLoad: Data(payload.utf8))
-      self.client?.urlProtocolDidFinishLoading(self)
+      try respond(url: url, status: status, payload: payload)
     } catch { self.client?.urlProtocol(self, didFailWithError: error) }
+  }
+
+  private func respond(url: URL, status: Int, payload: String) throws {
+    let response = try XCTUnwrap(
+      HTTPURLResponse(
+        url: url, statusCode: status, httpVersion: nil,
+        headerFields: ["Content-Type": "application/json"]))
+    client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+    client?.urlProtocol(self, didLoad: Data(payload.utf8))
+    client?.urlProtocolDidFinishLoading(self)
   }
 
   override func stopLoading() {}
