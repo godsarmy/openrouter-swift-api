@@ -55,10 +55,12 @@ struct HTTPTransport: @unchecked Sendable {
 
   func post<Response: Decodable>(
     path: HTTPPath,
+    queryItems: [URLQueryItem] = [],
     responseType: Response.Type,
     options: RequestOptions? = nil
   ) async throws -> Response {
-    let request = try buildBodylessRequest(method: "POST", path: path, options: options)
+    let request = try buildBodylessRequest(
+      method: "POST", path: path, queryItems: queryItems, options: options)
     log(.init(message: "request", method: "POST", path: redactedPath(from: request)))
     let (data, response) = try await execute(request: request, options: options)
     return try decodeResponse(data: data, response: response, responseType: responseType)

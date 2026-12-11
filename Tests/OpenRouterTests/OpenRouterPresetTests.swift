@@ -68,6 +68,34 @@ final class OpenRouterPresetTests: XCTestCase {
       }
     }
   }
+  func testArchiveAndRestorePreserveDesignatedVersion() async throws {
+    let client = client()
+    let slug = "a/b 雪"
+    let path = "presets/a%2Fb%20%E9%9B%AA"
+    let workspaceID = try XCTUnwrap(UUID(uuidString: "750e8400-e29b-41d4-a716-446655440002"))
+    let query = #"{"workspace_id":"\#(workspaceID.uuidString)"}"#
+    let archivedDetail = detail.replacingOccurrences(
+      of: #""status":"active""#, with: #""status":"archived""#)
+    let archived = try await client.presets.delete(
+      slug: slug, workspaceID: workspaceID,
+      options: options("DELETE", path, #"{"data":\#(archivedDetail)}"#, query: query))
+    XCTAssertEqual(archived.data.preset.status, "archived")
+
+    let restored = try await client.presets.restore(
+      slug: slug, options: options("POST", path + "/restore", #"{"data":\#(detail)}"#))
+    XCTAssertEqual(restored.data.preset.status, "active")
+    XCTAssertEqual(restored.data.designatedVersion, archived.data.designatedVersion)
+
+    var conflict = options("POST", path + "/restore", "{}", query: query)
+    conflict.extraHeaders["X-Status"] = "409"
+    do {
+      _ = try await client.restorePreset(slug: slug, workspaceID: workspaceID, options: conflict)
+      XCTFail("Expected disabled preset conflict")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error.statusCode, 409)
+    }
+  }
+
   func testPostBodiesAndAliases() async throws {
     let slug = "a/b 雪"
     let prefix = "presets/a%2Fb%20%E9%9B%AA/"
@@ -277,7 +305,10 @@ private final class PresetOfflineProtocol: URLProtocol {
           try JSONSerialization.jsonObject(
             with: Data(request.value(forHTTPHeaderField: "X-Query")!.utf8)) as! [String: String]
         XCTAssertEqual(actual, expected)
-        if method == "POST" || method == "PATCH" {
+        if method == "DELETE" || components.path.hasSuffix("/restore") {
+          XCTAssertNil(request.httpBody)
+          XCTAssertNil(request.httpBodyStream)
+        } else if method == "POST" || method == "PATCH" {
           var data = request.httpBody ?? Data()
           if let stream = request.httpBodyStream {
             stream.open()

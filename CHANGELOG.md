@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Preset archival and restoration with optional workspace scoping.
+
 - Cursor-paginated batch results and provider cancellation requests.
 
 - Speech and transcription model catalogs and detail endpoints, plus paginated rerank model discovery.

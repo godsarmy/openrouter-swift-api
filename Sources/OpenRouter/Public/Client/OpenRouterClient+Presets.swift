@@ -26,6 +26,31 @@ extension OpenRouterClient {
       options: options)
   }
 
+  /// Archives the preset, preserving its slug and versions. Requires a read-write management key.
+  public func deletePreset(
+    slug: String, workspaceID: UUID? = nil, options: RequestOptions? = nil
+  ) async throws -> GetPresetResponse {
+    try await transport.delete(
+      path: .preEscaped("presets/\(escapePathSegment(slug))"),
+      queryItems: presetWorkspaceQuery(workspaceID),
+      responseType: GetPresetResponse.self, options: options)
+  }
+
+  /// Restores an archived preset without creating a version. Requires a read-write management key.
+  public func restorePreset(
+    slug: String, workspaceID: UUID? = nil, options: RequestOptions? = nil
+  ) async throws -> GetPresetResponse {
+    try await transport.post(
+      path: .preEscaped("presets/\(escapePathSegment(slug))/restore"),
+      queryItems: presetWorkspaceQuery(workspaceID),
+      responseType: GetPresetResponse.self, options: options)
+  }
+
+  private func presetWorkspaceQuery(_ workspaceID: UUID?) -> [URLQueryItem] {
+    guard let workspaceID else { return [] }
+    return [.init(name: "workspace_id", value: workspaceID.uuidString)]
+  }
+
   /// Requires a management bearer key. Omitted pagination uses server defaults.
   public func listPresetVersions(
     slug: String, offset: Int? = nil, limit: Int? = nil, options: RequestOptions? = nil
@@ -121,6 +146,16 @@ extension OpenRouterClient {
     public func get(slug: String, options: RequestOptions? = nil) async throws -> GetPresetResponse
     {
       try await client.getPreset(slug: slug, options: options)
+    }
+    public func delete(
+      slug: String, workspaceID: UUID? = nil, options: RequestOptions? = nil
+    ) async throws -> GetPresetResponse {
+      try await client.deletePreset(slug: slug, workspaceID: workspaceID, options: options)
+    }
+    public func restore(
+      slug: String, workspaceID: UUID? = nil, options: RequestOptions? = nil
+    ) async throws -> GetPresetResponse {
+      try await client.restorePreset(slug: slug, workspaceID: workspaceID, options: options)
     }
     public func listVersions(
       slug: String, offset: Int? = nil, limit: Int? = nil, options: RequestOptions? = nil

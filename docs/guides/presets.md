@@ -94,6 +94,23 @@ Swift schema for every possible provider setting. Configs, prompt text, and
 caller-provided request data may contain sensitive application information. Avoid
 printing or persisting them unintentionally.
 
+## Archive and restore
+
+Use a read-write management key for both operations. Pass the same
+`workspaceID` to archive and restore a preset in a specific workspace. When
+omitted, OpenRouter selects the key's workspace for a workspace-limited key
+or the account's default workspace.
+
+```swift
+let archived = try await client.presets.delete(slug: slug, workspaceID: workspaceID)
+let restored = try await client.presets.restore(slug: slug, workspaceID: workspaceID)
+```
+
+Archiving hides the preset from list and get and stops it resolving for inference.
+The slug stays reserved and versions are retained. Restoration reactivates the
+preset with the same designated version. Repeating either operation in its
+target state succeeds. A disabled preset returns HTTP 409 for either operation.
+
 ## Aliases and operational limits
 
 Flat aliases are `listPresets`, `getPreset`, `listPresetVersions`,
