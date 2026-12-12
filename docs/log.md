@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-11
+
+- Added SCIM organization-role mapping guidance. Swift covers 159 of 198 operations in the December 9 inventory.
+
 ## 2026-12-10
 
 - Added async image and speech job guidance. Swift covers 156 of 198 operations in the December 9 inventory.

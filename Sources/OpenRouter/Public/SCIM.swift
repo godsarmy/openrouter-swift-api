@@ -120,3 +120,62 @@ public struct DeleteSCIMGroupMappingResponse: Decodable, Sendable, Equatable {
 public struct SCIMSyncJobResponse: Decodable, Sendable, Equatable {
   public let data: SCIMSyncJob
 }
+
+public enum SCIMOrganizationRole: String, Encodable, Sendable {
+  case admin, member
+}
+
+public struct CreateSCIMOrganizationRoleMappingRequest: Encodable, Sendable {
+  public let scimGroupID: String
+  public let role: SCIMOrganizationRole
+
+  public init(scimGroupID: String, role: SCIMOrganizationRole) {
+    self.scimGroupID = scimGroupID
+    self.role = role
+  }
+
+  private enum CodingKeys: String, CodingKey {
+    case scimGroupID = "scim_group_id"
+    case role
+  }
+}
+
+public struct SCIMOrganizationRoleMapping: Decodable, Sendable, Equatable {
+  public let id: String
+  /// Null when the identity provider group has yet to sync.
+  public let scimGroupID: String?
+  public let scimGroupDisplayName: String
+  public let role: String
+  /// A lower value takes precedence for members of multiple mapped groups.
+  public let precedence: Int
+  public let createdAt: String
+  public let updatedAt: String
+
+  private enum CodingKeys: String, CodingKey {
+    case id, role, precedence
+    case scimGroupID = "scim_group_id"
+    case scimGroupDisplayName = "scim_group_display_name"
+    case createdAt = "created_at"
+    case updatedAt = "updated_at"
+  }
+}
+
+public struct ListSCIMOrganizationRoleMappingsResponse: Decodable, Sendable, Equatable {
+  public let data: [SCIMOrganizationRoleMapping]
+  public let roleMappingEnabled: Bool
+  public let totalCount: Int
+
+  private enum CodingKeys: String, CodingKey {
+    case data
+    case roleMappingEnabled = "role_mapping_enabled"
+    case totalCount = "total_count"
+  }
+}
+
+public struct CreateSCIMOrganizationRoleMappingResponse: Decodable, Sendable, Equatable {
+  public let data: SCIMOrganizationRoleMapping
+}
+
+public struct DeleteSCIMOrganizationRoleMappingResponse: Decodable, Sendable, Equatable {
+  public let deleted: Bool
+}

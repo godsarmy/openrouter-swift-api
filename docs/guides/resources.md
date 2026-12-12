@@ -205,6 +205,24 @@ Sync creation returns HTTP 202 when the server accepts the job. Check
 because it can identify optional work that failed after groups synchronized.
 Retain the returned job ID to check progress without requesting another sync.
 
+### Organization-role mappings
+
+Use the same SCIM management client to map directory groups to organization
+roles. The list response includes `roleMappingEnabled` and each mapping's
+`precedence`. Lower precedence values win for members of multiple mapped
+groups. An unsynced group can have a null SCIM group ID.
+
+```swift
+let mappings = try await client.scim.listOrganizationRoleMappings()
+let created = try await client.scim.createOrganizationRoleMapping(
+  .init(scimGroupID: groupID, role: .member))
+```
+
+Enable organization-role mapping in the dashboard before writing. A mapping
+applies on the next SCIM sync. To delete one, pass the mapping ID to
+`deleteOrganizationRoleMapping(id:)`. The server returns HTTP 409 when
+mapping is disabled or when deletion would remove the last admin mapping.
+
 ## Vault
 
 Use an API key for an active workspace with Intern API programme access and a

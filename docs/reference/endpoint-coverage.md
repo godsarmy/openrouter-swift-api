@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 156 |
-| Current-spec operations not implemented | 42 |
+| Current-spec operations implemented by the SDK | 159 |
+| Current-spec operations not implemented | 39 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -474,9 +474,9 @@ availability, and server override before implementing it.
 | [x] | DELETE | `/presets/{slug}` | `deletePreset`; alias: `client.presets.delete` |
 | [x] | POST | `/presets/{slug}/restore` | `restorePreset`; alias: `client.presets.restore` |
 | [x] | GET | `/rerank/models` | `listRerankModels`; alias: `client.rerank.listModels` |
-| [ ] | GET | `/scim/organization-role-mappings` | `listScimOrganizationRoleMappings` |
-| [ ] | POST | `/scim/organization-role-mappings` | `createScimOrganizationRoleMapping` |
-| [ ] | DELETE | `/scim/organization-role-mappings/{id}` | `deleteScimOrganizationRoleMapping` |
+| [x] | GET | `/scim/organization-role-mappings` | `listSCIMOrganizationRoleMappings`; alias: `client.scim.listOrganizationRoleMappings` |
+| [x] | POST | `/scim/organization-role-mappings` | `createSCIMOrganizationRoleMapping`; alias: `client.scim.createOrganizationRoleMapping` |
+| [x] | DELETE | `/scim/organization-role-mappings/{id}` | `deleteSCIMOrganizationRoleMapping`; alias: `client.scim.deleteOrganizationRoleMapping` |
 
 ## Notes
 

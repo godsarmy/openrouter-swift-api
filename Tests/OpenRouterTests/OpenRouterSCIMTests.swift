@@ -59,6 +59,26 @@ final class OpenRouterSCIMTests: XCTestCase {
     }
   }
 
+  func testOrganizationRoleMappings() async throws {
+    let scim = makeClient().scim
+    let listed = try await scim.listOrganizationRoleMappings()
+    XCTAssertTrue(listed.roleMappingEnabled)
+    XCTAssertEqual(listed.totalCount, 1)
+    XCTAssertNil(listed.data.first?.scimGroupID)
+    XCTAssertEqual(listed.data.first?.precedence, 1)
+    let created = try await scim.createOrganizationRoleMapping(
+      .init(scimGroupID: "group-id", role: .admin))
+    XCTAssertEqual(created.data.scimGroupID, "group-id")
+    let deleted = try await scim.deleteOrganizationRoleMapping(id: created.data.id)
+    XCTAssertTrue(deleted.deleted)
+    do {
+      _ = try await scim.deleteOrganizationRoleMapping(id: "last-admin")
+      XCTFail("Expected conflict")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error.statusCode, 409)
+    }
+  }
+
   private func makeClient(key: String? = "management-key") -> OpenRouterClient {
     let configuration = URLSessionConfiguration.ephemeral
     configuration.protocolClasses = [SCIMOfflineProtocol.self]
@@ -83,9 +103,27 @@ private final class SCIMOfflineProtocol: URLProtocol {
       let jobs = root + "/sync-jobs"
       let member =
         #"{"id":"map","organization_id":"org","scim_group_id":"group-id","workspace_id":"workspace-id","role":"member","created_at":"now","updated_at":"now"}"#
+      let roleMappings = root + "/organization-role-mappings"
+      let roleMapping =
+        #"{"id":"role/a","scim_group_id":null,"scim_group_display_name":"Engineering","role":"admin","precedence":1,"created_at":"now","updated_at":"now"}"#
       let status: Int
       let json: String
       switch (request.httpMethod, components.percentEncodedPath) {
+      case ("GET", roleMappings):
+        XCTAssertNil(components.query)
+        status = 200
+        json = #"{"data":[\#(roleMapping)],"role_mapping_enabled":true,"total_count":1}"#
+      case ("POST", roleMappings):
+        XCTAssertEqual(try requestBody(), ["scim_group_id": "group-id", "role": "admin"])
+        status = 201
+        json = #"{"data":\#(roleMapping.replacingOccurrences(of: "null", with: #""group-id""#))}"#
+      case ("DELETE", roleMappings + "/role%2Fa"):
+        XCTAssertNil(components.query)
+        status = 200
+        json = #"{"deleted":true}"#
+      case ("DELETE", roleMappings + "/last-admin"):
+        status = 409
+        json = #"{"error":{"code":409,"message":"Last admin mapping"}}"#
       case ("GET", root + "/groups"):
         XCTAssertEqual(
           components.queryItems,

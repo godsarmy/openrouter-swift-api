@@ -46,7 +46,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is implemented. Batch results and cancellation are implemented. Preset deletion and restoration are implemented. Async image and speech jobs are implemented. Guardrail policies and SCIM organization-role mappings are next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is implemented. Batch results and cancellation are implemented. Preset deletion and restoration are implemented. Async image and speech jobs are implemented. SCIM organization-role mappings are implemented. Guardrail policies and assignments are next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -59,8 +59,7 @@ diagnostics and document destructive operations and retry behavior.
   [Usage and retry guidance](docs/guides/resources.md#private-endpoints).
 - [x] **SCIM:** group listing, workspace mapping CRUD/list, and sync-job create/get.
   [Usage and membership retention](docs/guides/resources.md#scim).
-- [ ] **Additional SCIM APIs:** evaluate organization role mappings and SCIM
-  guardrail assignments after the remaining scheduled endpoint families.
+- [x] **SCIM organization-role mappings:** list, create, and delete.
 - [x] **Container files:** list, metadata, buffered downloads, and promotion to
   durable workspace storage. [Usage and pagination](docs/guides/resources.md#container-files).
 - [x] **Vault:** workspace and intern secret metadata, writes and deletes,
@@ -80,7 +79,7 @@ diagnostics and document destructive operations and retry behavior.
 - [x] **Preset lifecycle:** archive and restore presets.
 - [x] **Async media:** image and speech job creation and retrieval.
 - [ ] **Guardrail policies:** verify the new policy and assignment contracts
-  alongside the additional SCIM APIs.
+  including SCIM group assignments and opt-outs.
 - [ ] **Credits:** evaluate machine-payment support separately. Keep the
   deprecated Coinbase route deferred.
 - [x] **Retained Zig routes:** defer the intern surface in Swift pending a

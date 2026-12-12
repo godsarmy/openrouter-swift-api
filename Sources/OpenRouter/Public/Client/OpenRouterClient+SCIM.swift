@@ -75,6 +75,32 @@ extension OpenRouterClient {
       responseType: SCIMSyncJobResponse.self, options: options)
   }
 
+  public func listSCIMOrganizationRoleMappings(
+    options: RequestOptions? = nil
+  ) async throws -> ListSCIMOrganizationRoleMappingsResponse {
+    try await transport.get(
+      path: "scim/organization-role-mappings",
+      responseType: ListSCIMOrganizationRoleMappingsResponse.self, options: options)
+  }
+
+  /// Maps a group to an organization role applied at the next SCIM sync.
+  public func createSCIMOrganizationRoleMapping(
+    _ request: CreateSCIMOrganizationRoleMappingRequest, options: RequestOptions? = nil
+  ) async throws -> CreateSCIMOrganizationRoleMappingResponse {
+    try await transport.post(
+      path: "scim/organization-role-mappings", requestBody: request,
+      responseType: CreateSCIMOrganizationRoleMappingResponse.self, options: options)
+  }
+
+  /// Removes a mapping. The server rejects deletion of the last admin mapping.
+  public func deleteSCIMOrganizationRoleMapping(
+    id: String, options: RequestOptions? = nil
+  ) async throws -> DeleteSCIMOrganizationRoleMappingResponse {
+    try await transport.delete(
+      path: .preEscaped("scim/organization-role-mappings/\(escapePathSegment(id))"),
+      responseType: DeleteSCIMOrganizationRoleMappingResponse.self, options: options)
+  }
+
   private func scimQueryItems(_ filters: [(String, String?)]) -> [URLQueryItem] {
     filters.compactMap { name, value in value.map { URLQueryItem(name: name, value: $0) } }
   }
@@ -84,6 +110,24 @@ extension OpenRouterClient {
 
   public struct SCIMResource: Sendable {
     let client: OpenRouterClient
+
+    public func listOrganizationRoleMappings(
+      options: RequestOptions? = nil
+    ) async throws -> ListSCIMOrganizationRoleMappingsResponse {
+      try await client.listSCIMOrganizationRoleMappings(options: options)
+    }
+
+    public func createOrganizationRoleMapping(
+      _ request: CreateSCIMOrganizationRoleMappingRequest, options: RequestOptions? = nil
+    ) async throws -> CreateSCIMOrganizationRoleMappingResponse {
+      try await client.createSCIMOrganizationRoleMapping(request, options: options)
+    }
+
+    public func deleteOrganizationRoleMapping(
+      id: String, options: RequestOptions? = nil
+    ) async throws -> DeleteSCIMOrganizationRoleMappingResponse {
+      try await client.deleteSCIMOrganizationRoleMapping(id: id, options: options)
+    }
 
     public func listGroups(
       offset: Int? = nil, limit: Int? = nil, displayName: String? = nil, externalID: String? = nil,
