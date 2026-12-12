@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- Added account guardrail policy guidance. Swift covers 163 of 198 operations in the December 9 inventory.
+
 - Added SCIM organization-role mapping guidance. Swift covers 159 of 198 operations in the December 9 inventory.
 
 ## 2026-12-10

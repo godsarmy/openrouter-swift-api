@@ -86,6 +86,26 @@ Important server contracts:
   First-party-harness enforcement filters model listings for named coding
   harnesses; it does not prohibit routing to a directly named model.
 
+## Account policies
+
+Use an organization management key to manage workspace-wide budget,
+moderation, and model availability policies. Omit `offset` and `limit` to
+list all account policies.
+
+```swift
+let policies = try await client.guardrails.listAccountPolicies()
+let policy = try await client.guardrails.createAccountPolicy(
+  .init(name: "Monthly budget", policyType: .budget,
+        config: ["limit_usd": .number(200), "reset_interval": .string("monthly"),
+                 "include_byok_in_budgets": .bool(false)],
+        workspaceIDs: [workspaceID]))
+```
+
+Supply policy-specific settings as JSON. Use `.null` for explicit null
+values. `updateAccountPolicy` replaces the policy and its workspace coverage.
+`deleteAccountPolicy` returns a deletion confirmation. The server validates
+default-policy transitions and returns HTTP 409 for conflicts.
+
 ## Content filters
 
 Custom filters carry a regex `pattern`, an `action`, and an optional label.

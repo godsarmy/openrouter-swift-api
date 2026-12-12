@@ -712,6 +712,54 @@ final class OpenRouterGuardrailTests: XCTestCase {
   private func object<T: Encodable>(_ value: T) throws -> [String: Any] {
     try JSONSerialization.jsonObject(with: JSONEncoder().encode(value)) as! [String: Any]
   }
+  func testAccountPolicyLifecycle() async throws {
+    let guardrails = client().guardrails
+    let root = "/api/v1/guardrails/policies/account"
+    let item = root + "/a%2Fb"
+    let fixture =
+      #"{"id":"a/b","name":"Budget","policy_type":"budget","config":{"limit_usd":null,"reset_interval":null,"include_byok_in_budgets":false},"created_at":"now","updated_at":null,"is_default":false,"workspace_count":1,"workspace_ids":["ws"],"opted_out_workspace_ids":[],"is_synced":false,"is_workspace_default_synced":false}"#
+    func options(
+      _ method: String, _ path: String, _ response: String,
+      query: String = "{}", body: String = "{}", status: Int = 200
+    ) -> RequestOptions {
+      .init(extraHeaders: [
+        "X-Method": method, "X-Path": path, "X-Query": query,
+        "X-Body": body, "X-Response": response, "X-Status": String(status),
+      ])
+    }
+    let listed = try await guardrails.listAccountPolicies(
+      offset: 0, limit: 4,
+      options: options(
+        "GET", root, #"{"data":[\#(fixture)],"total_count":1}"#,
+        query: #"{"offset":"0","limit":"4"}"#))
+    XCTAssertEqual(listed.totalCount, 1)
+    XCTAssertEqual(listed.data.first?.config["limit_usd"], JSONValue.null)
+    let request = AccountGuardrailPolicyRequest(
+      name: "Budget", policyType: .budget,
+      config: [
+        "limit_usd": .null, "reset_interval": .null, "include_byok_in_budgets": .bool(false),
+      ],
+      workspaceIDs: ["ws"], isDefault: false)
+    let body =
+      #"{"name":"Budget","policy_type":"budget","config":{"limit_usd":null,"reset_interval":null,"include_byok_in_budgets":false},"workspace_ids":["ws"],"is_default":false}"#
+    let created = try await guardrails.createAccountPolicy(
+      request, options: options("POST", root, #"{"data":\#(fixture)}"#, body: body, status: 201))
+    let updated = try await guardrails.updateAccountPolicy(
+      id: created.data.id, request,
+      options: options("PUT", item, #"{"data":\#(fixture)}"#, body: body))
+    XCTAssertEqual(updated.data.workspaceIDs, ["ws"])
+    let deleted = try await guardrails.deleteAccountPolicy(
+      id: updated.data.id, options: options("DELETE", item, #"{"data":true}"#))
+    XCTAssertTrue(deleted.data)
+    do {
+      _ = try await guardrails.deleteAccountPolicy(
+        id: updated.data.id, options: options("DELETE", item, "{}", status: 409))
+      XCTFail("Expected conflict")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error.statusCode, 409)
+    }
+  }
+
   private func client(key: String? = "management-key") -> OpenRouterClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [GuardrailOfflineProtocol.self]
@@ -737,7 +785,7 @@ private final class GuardrailOfflineProtocol: URLProtocol {
           try JSONSerialization.jsonObject(
             with: Data(request.value(forHTTPHeaderField: "X-Query")!.utf8)) as! [String: String]
         XCTAssertEqual(actual, expected)
-        if method == "POST" || method == "PATCH" {
+        if method == "POST" || method == "PATCH" || method == "PUT" {
           var data = request.httpBody ?? Data()
           if let stream = request.httpBodyStream {
             stream.open()

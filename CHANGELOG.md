@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Account guardrail policy listing, creation, replacement, and deletion.
+
 - SCIM organization-role mapping listing, creation, and deletion.
 
 - Asynchronous image and speech generation job creation and status retrieval.

@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 159 |
-| Current-spec operations not implemented | 39 |
+| Current-spec operations implemented by the SDK | 163 |
+| Current-spec operations not implemented | 35 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -436,10 +436,10 @@ availability, and server override before implementing it.
 | [ ] | GET | `/credits/purchases/SKILL.md` | `listCreditsPurchasesSKILL.md` |
 | [ ] | GET | `/credits/purchases/setup` | `listCreditsPurchasesSetup` |
 | [ ] | GET | `/credits/purchases/{id}` | `listCreditsPurchases` |
-| [ ] | GET | `/guardrails/policies/account` | `listAccountPolicies` |
-| [ ] | POST | `/guardrails/policies/account` | `createAccountPolicy` |
-| [ ] | DELETE | `/guardrails/policies/account/{id}` | `deleteAccountPolicy` |
-| [ ] | PUT | `/guardrails/policies/account/{id}` | `updateAccountPolicy` |
+| [x] | GET | `/guardrails/policies/account` | `listAccountPolicies`; alias: `client.guardrails.listAccountPolicies` |
+| [x] | POST | `/guardrails/policies/account` | `createAccountPolicy`; alias: `client.guardrails.createAccountPolicy` |
+| [x] | DELETE | `/guardrails/policies/account/{id}` | `deleteAccountPolicy`; alias: `client.guardrails.deleteAccountPolicy` |
+| [x] | PUT | `/guardrails/policies/account/{id}` | `updateAccountPolicy`; alias: `client.guardrails.updateAccountPolicy` |
 | [ ] | GET | `/guardrails/policies/assignments/api-keys/{hash}` | `getApiKeyPolicyAssignment` |
 | [ ] | PUT | `/guardrails/policies/assignments/api-keys/{hash}` | `changeApiKeyPolicyAssignment` |
 | [ ] | GET | `/guardrails/policies/assignments/members/{member_id}` | `getMemberPolicyAssignment` |
