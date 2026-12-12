@@ -40,6 +40,31 @@ Rerank discovery uses the client's API key and returns `totalCount` and
 `links.next` for pagination. Modality descriptors preserve the original JSON
 alongside named capability maps.
 
+## Asynchronous image and speech jobs
+
+Submit a job with the usual image or speech request. The server responds with
+HTTP 202 and a job ID. Poll the job until its status is `completed` or `failed`.
+Use the same OpenRouter regional host as the returned `pollingURL`. The SDK
+get methods build the polling path from the job ID and configured API base.
+
+```swift
+let imageJob = try await client.images.createJob(imageRequest)
+let imageStatus = try await client.images.getJob(id: imageJob.id)
+
+let speechJob = try await client.audio.createSpeechJob(speechRequest)
+let speechStatus = try await client.audio.getSpeechJob(id: speechJob.id)
+```
+
+Completed jobs deliver signed download URLs that work without an API key
+until they expire. Treat these URLs as credentials. Speech callers with
+status-only access can receive a completed job without a URL or expiry.
+For failures, inspect the job's `error` field.
+
+The server requires storage access for both job types and rejects jobs under
+zero-data-retention settings. Image jobs also reject layer decomposition.
+Speech jobs return one audio URL and reject SSE, timestamp granularities, and
+track separation. The SDK performs no automatic polling.
+
 ## Image-model discovery
 
 Use normal API-key authentication to discover image models and their provider

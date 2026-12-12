@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Asynchronous image and speech generation job creation and status retrieval.
+
 - Preset archival and restoration with optional workspace scoping.
 
 - Cursor-paginated batch results and provider cancellation requests.

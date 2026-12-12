@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 152 |
-| Current-spec operations not implemented | 46 |
+| Current-spec operations implemented by the SDK | 156 |
+| Current-spec operations not implemented | 42 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -423,8 +423,8 @@ availability, and server override before implementing it.
 
 | Status | Method | Path | Upstream operation ID |
 |---|---|---|---|
-| [ ] | POST | `/audio/speech/jobs` | `createAudioSpeechJobs` |
-| [ ] | GET | `/audio/speech/jobs/{jobId}` | `listAudioSpeechJobs` |
+| [x] | POST | `/audio/speech/jobs` | `createAudioSpeechJob`; alias: `client.audio.createSpeechJob` |
+| [x] | GET | `/audio/speech/jobs/{jobId}` | `getAudioSpeechJob`; alias: `client.audio.getSpeechJob` |
 | [x] | GET | `/audio/speech/models` | `listSpeechModels`; alias: `client.audio.listSpeechModels` |
 | [x] | GET | `/audio/speech/models/{author}/{slug}` | `getSpeechModel`; alias: `client.audio.getSpeechModel` |
 | [x] | GET | `/audio/transcriptions/models` | `listTranscriptionModels`; alias: `client.audio.listTranscriptionModels` |
@@ -469,8 +469,8 @@ availability, and server override before implementing it.
 | [ ] | DELETE | `/guardrails/policies/moderation/{id}` | `deleteModerationPolicy` |
 | [ ] | GET | `/guardrails/policies/moderation/{id}` | `getModerationPolicy` |
 | [ ] | PUT | `/guardrails/policies/moderation/{id}` | `updateModerationPolicy` |
-| [ ] | POST | `/images/jobs` | `createImagesJobs` |
-| [ ] | GET | `/images/jobs/{jobId}` | `listImagesJobs` |
+| [x] | POST | `/images/jobs` | `createImageJob`; alias: `client.images.createJob` |
+| [x] | GET | `/images/jobs/{jobId}` | `getImageJob`; alias: `client.images.getJob` |
 | [x] | DELETE | `/presets/{slug}` | `deletePreset`; alias: `client.presets.delete` |
 | [x] | POST | `/presets/{slug}/restore` | `restorePreset`; alias: `client.presets.restore` |
 | [x] | GET | `/rerank/models` | `listRerankModels`; alias: `client.rerank.listModels` |

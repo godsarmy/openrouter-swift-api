@@ -65,6 +65,23 @@ extension OpenRouterClient {
       responseType: AudioDiscoveryModel.self, requiresAPIKey: false, options: options)
   }
 
+  /// Submits an asynchronous speech job. Completed output is delivered by signed URL.
+  public func createAudioSpeechJob(
+    _ request: AudioSpeechRequest, options: RequestOptions? = nil
+  ) async throws -> SpeechGenerationJobResponse {
+    try await transport.post(
+      path: "audio/speech/jobs", requestBody: request,
+      responseType: SpeechGenerationJobResponse.self, options: options)
+  }
+
+  public func getAudioSpeechJob(
+    id: String, options: RequestOptions? = nil
+  ) async throws -> SpeechGenerationJobResponse {
+    try await transport.get(
+      path: .preEscaped("audio/speech/jobs/\(escapePathSegment(id))"),
+      responseType: SpeechGenerationJobResponse.self, options: options)
+  }
+
   public var audio: AudioResource { AudioResource(client: self) }
 
   public struct AudioResource: Sendable {
@@ -92,6 +109,18 @@ extension OpenRouterClient {
       author: String, slug: String, options: RequestOptions? = nil
     ) async throws -> AudioDiscoveryModel {
       try await client.getTranscriptionModel(author: author, slug: slug, options: options)
+    }
+
+    public func createSpeechJob(
+      _ request: AudioSpeechRequest, options: RequestOptions? = nil
+    ) async throws -> SpeechGenerationJobResponse {
+      try await client.createAudioSpeechJob(request, options: options)
+    }
+
+    public func getSpeechJob(
+      id: String, options: RequestOptions? = nil
+    ) async throws -> SpeechGenerationJobResponse {
+      try await client.getAudioSpeechJob(id: id, options: options)
     }
 
     public func speech(

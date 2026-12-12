@@ -66,6 +66,23 @@ extension OpenRouterClient {
     )
   }
 
+  /// Submits an asynchronous image job. Completed output is delivered by signed URL.
+  public func createImageJob(
+    _ request: ImageGenerationRequest, options: RequestOptions? = nil
+  ) async throws -> ImageGenerationJobResponse {
+    try await transport.post(
+      path: "images/jobs", requestBody: request,
+      responseType: ImageGenerationJobResponse.self, options: options)
+  }
+
+  public func getImageJob(
+    id: String, options: RequestOptions? = nil
+  ) async throws -> ImageGenerationJobResponse {
+    try await transport.get(
+      path: .preEscaped("images/jobs/\(escapePathSegment(id))"),
+      responseType: ImageGenerationJobResponse.self, options: options)
+  }
+
   public var images: ImagesResource { ImagesResource(client: self) }
 
   public struct ImagesResource: Sendable {
@@ -84,6 +101,18 @@ extension OpenRouterClient {
       _ request: ImageGenerationRequest, options: RequestOptions? = nil
     ) -> AsyncThrowingStream<ImageGenerationStreamEvent, Error> {
       client.createImageStream(request, options: options)
+    }
+
+    public func createJob(
+      _ request: ImageGenerationRequest, options: RequestOptions? = nil
+    ) async throws -> ImageGenerationJobResponse {
+      try await client.createImageJob(request, options: options)
+    }
+
+    public func getJob(
+      id: String, options: RequestOptions? = nil
+    ) async throws -> ImageGenerationJobResponse {
+      try await client.getImageJob(id: id, options: options)
     }
 
     public var models: ModelsResource { ModelsResource(client: client) }

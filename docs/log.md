@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Added async image and speech job guidance. Swift covers 156 of 198 operations in the December 9 inventory.
+
 - Added preset archive and restoration guidance. Swift covers 152 of 198 operations in the December 9 inventory.
 
 - Added paginated batch results and cancellation guidance. Swift covers 150 of 198 operations in the December 9 inventory.
