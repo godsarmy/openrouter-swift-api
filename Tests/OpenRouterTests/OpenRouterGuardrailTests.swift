@@ -819,6 +819,75 @@ final class OpenRouterGuardrailTests: XCTestCase {
     }
   }
 
+  func testWorkspaceModerationPolicies() async throws {
+    let guardrails = client().guardrails
+    let root = "/api/v1/guardrails/policies/moderation"
+    let item = root + "/a%2Fb"
+    let config = #"{"armor":null,"content_filter_builtins":[{"slug":"secrets","action":"block"}]}"#
+    let fields = #""id":"a/b","name":"Moderation","policy_type":"moderation","config":\#(config)"#
+    let workspace = #"{"workspace_id":"ws"}"#
+    func options(
+      _ method: String, _ path: String, _ response: String,
+      query: String = "{}", body: String = "{}", status: Int = 200
+    ) -> RequestOptions {
+      .init(extraHeaders: [
+        "X-Method": method, "X-Path": path, "X-Query": query,
+        "X-Body": body, "X-Response": response, "X-Status": String(status),
+      ])
+    }
+    let page = try await guardrails.listModerationPolicies(
+      offset: 0, limit: 4, workspaceID: "ws",
+      options: options(
+        "GET", root,
+        #"{"data":[{\#(fields),"updated_at":null,"member_count":1,"api_key_count":0}],"total_count":1}"#,
+        query: #"{"offset":"0","limit":"4","workspace_id":"ws"}"#))
+    XCTAssertEqual(page.totalCount, 1)
+    XCTAssertEqual(page.data.first?.config["armor"], JSONValue.null)
+    let requestConfig: [String: JSONValue] = [
+      "armor": .null,
+      "content_filter_builtins": .array([
+        .object(["slug": .string("secrets"), "action": .string("block")])
+      ]),
+    ]
+    let response = #"{"data":{\#(fields)}}"#
+    let created = try await guardrails.createModerationPolicy(
+      .init(config: requestConfig, name: "Moderation", workspaceID: "ws"),
+      options: options(
+        "POST", root, response,
+        body:
+          #"{"name":"Moderation","policy_type":"moderation","config":\#(config),"workspace_id":"ws"}"#,
+        status: 201))
+    let detail = try await guardrails.getModerationPolicy(
+      id: created.data.id, workspaceID: "ws",
+      options: options(
+        "GET", item,
+        #"{"data":{\#(fields),"updated_at":null,"member_ids":["user"],"api_key_hashes":[],"opted_out_api_key_hashes":[],"overridden_api_key_hashes":[]}}"#,
+        query: workspace))
+    XCTAssertEqual(detail.data.memberIDs, ["user"])
+    _ = try await guardrails.updateModerationPolicy(
+      id: detail.data.id,
+      .init(
+        config: requestConfig, name: "Moderation", apiKeyHashes: [], memberIDs: [],
+        workspaceID: "ws"),
+      options: options(
+        "PUT", item, response,
+        body:
+          #"{"name":"Moderation","config":\#(config),"api_key_hashes":[],"member_ids":[],"workspace_id":"ws"}"#
+      ))
+    let deleted = try await guardrails.deleteModerationPolicy(
+      id: detail.data.id, workspaceID: "ws",
+      options: options("DELETE", item, #"{"data":true}"#, query: workspace))
+    XCTAssertTrue(deleted.data)
+    do {
+      _ = try await guardrails.getModerationPolicy(
+        id: detail.data.id, workspaceID: "ws",
+        options: options("GET", item, "{}", query: workspace, status: 403))
+      XCTFail("Expected workspace authorization error")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error.statusCode, 403)
+    }
+  }
+
   private func client(key: String? = "management-key") -> OpenRouterClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [GuardrailOfflineProtocol.self]

@@ -128,6 +128,27 @@ clear direct assignments. Detail responses include members and API keys
 assigned to the policy. Server authorization and conflicts are returned
 through `OpenRouterError`.
 
+## Workspace moderation policies
+
+Use a management key to list, create, fetch, replace, or delete workspace
+moderation policies. Organization management keys require a workspace ID.
+Workspace-scoped keys can omit it to use their own workspace.
+
+```swift
+let policy = try await client.guardrails.createModerationPolicy(
+  .init(config: ["content_filter_builtins": .array([
+    .object(["slug": .string("secrets"), "action": .string("block")])
+  ])], name: "Block secrets", workspaceID: workspaceID))
+let detail = try await client.guardrails.getModerationPolicy(
+  id: policy.data.id, workspaceID: workspaceID)
+```
+
+The JSON configuration preserves moderation-specific keys and explicit nulls.
+Replacement sends the new name and config. Omit both direct assignment lists
+to retain them, or supply both lists to replace them. Empty lists clear direct
+assignments. Details include assigned members and API keys, plus applicable
+workspace-default and account-policy metadata.
+
 ## Content filters
 
 Custom filters carry a regex `pattern`, an `action`, and an optional label.

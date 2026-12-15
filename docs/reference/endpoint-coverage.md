@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 168 |
-| Current-spec operations not implemented | 30 |
+| Current-spec operations implemented by the SDK | 173 |
+| Current-spec operations not implemented | 25 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -464,11 +464,11 @@ availability, and server override before implementing it.
 | [ ] | DELETE | `/guardrails/policies/model-availability/{id}` | `deleteModelAvailabilityPolicy` |
 | [ ] | GET | `/guardrails/policies/model-availability/{id}` | `getModelAvailabilityPolicy` |
 | [ ] | PUT | `/guardrails/policies/model-availability/{id}` | `updateModelAvailabilityPolicy` |
-| [ ] | GET | `/guardrails/policies/moderation` | `listModerationPolicies` |
-| [ ] | POST | `/guardrails/policies/moderation` | `createModerationPolicy` |
-| [ ] | DELETE | `/guardrails/policies/moderation/{id}` | `deleteModerationPolicy` |
-| [ ] | GET | `/guardrails/policies/moderation/{id}` | `getModerationPolicy` |
-| [ ] | PUT | `/guardrails/policies/moderation/{id}` | `updateModerationPolicy` |
+| [x] | GET | `/guardrails/policies/moderation` | `listModerationPolicies`; alias: `client.guardrails.listModerationPolicies` |
+| [x] | POST | `/guardrails/policies/moderation` | `createModerationPolicy`; alias: `client.guardrails.createModerationPolicy` |
+| [x] | DELETE | `/guardrails/policies/moderation/{id}` | `deleteModerationPolicy`; alias: `client.guardrails.deleteModerationPolicy` |
+| [x] | GET | `/guardrails/policies/moderation/{id}` | `getModerationPolicy`; alias: `client.guardrails.getModerationPolicy` |
+| [x] | PUT | `/guardrails/policies/moderation/{id}` | `updateModerationPolicy`; alias: `client.guardrails.updateModerationPolicy` |
 | [x] | POST | `/images/jobs` | `createImageJob`; alias: `client.images.createJob` |
 | [x] | GET | `/images/jobs/{jobId}` | `getImageJob`; alias: `client.images.getJob` |
 | [x] | DELETE | `/presets/{slug}` | `deletePreset`; alias: `client.presets.delete` |
