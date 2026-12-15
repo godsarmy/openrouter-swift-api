@@ -46,7 +46,7 @@ to repeat the route comparison.
 
 The management and data/discovery milestones shipped in v0.7.0. See the
 [changelog](CHANGELOG.md) and [endpoint coverage](docs/reference/endpoint-coverage.md)
-for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is implemented. Batch results and cancellation are implemented. Preset deletion and restoration are implemented. Async image and speech jobs are implemented. SCIM organization-role mappings are implemented. Account guardrail policies are implemented. Budget guardrail policies are next.
+for completed work. Swift implements private endpoints and SCIM workspace mappings and sync jobs. Container files and Vault secret management are implemented. OAuth infrastructure, System One, and alpha Decisions are implemented. Alpha Extractions is implemented. Vault intern connections are implemented. Private provider management is implemented. The December 9 coverage audit is complete. Audio and rerank model discovery is implemented. Batch results and cancellation are implemented. Preset deletion and restoration are implemented. Async image and speech jobs are implemented. SCIM organization-role mappings are implemented. Account guardrail policies are implemented. Budget guardrail policies are implemented. Moderation guardrail policies are next.
 
 Check upstream contracts and account access before each milestone. Add resource
 aliases and typed models, with offline coverage for authentication, query/path
@@ -79,6 +79,7 @@ diagnostics and document destructive operations and retry behavior.
 - [x] **Preset lifecycle:** archive and restore presets.
 - [x] **Async media:** image and speech job creation and retrieval.
 - [x] **Account guardrail policies:** list, create, replace, and delete.
+- [x] **Budget guardrail policies:** list, create, get, replace, and delete.
 - [ ] **Remaining guardrail policies:** verify the new policy and assignment contracts
   including SCIM group assignments and opt-outs.
 - [ ] **Credits:** evaluate machine-payment support separately. Keep the

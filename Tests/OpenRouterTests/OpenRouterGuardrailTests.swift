@@ -760,6 +760,65 @@ final class OpenRouterGuardrailTests: XCTestCase {
     }
   }
 
+  func testWorkspaceBudgetPolicies() async throws {
+    let guardrails = client().guardrails
+    let root = "/api/v1/guardrails/policies/budget"
+    let item = root + "/a%2Fb"
+    let config = #"{"limit_usd":null,"reset_interval":null,"include_byok_in_budgets":false}"#
+    let fields = #""id":"a/b","name":"Budget","policy_type":"budget","config":\#(config)"#
+    let workspace = #"{"workspace_id":"ws"}"#
+    func options(
+      _ method: String, _ path: String, _ response: String,
+      query: String = "{}", body: String = "{}", status: Int = 200
+    ) -> RequestOptions {
+      .init(extraHeaders: [
+        "X-Method": method, "X-Path": path, "X-Query": query,
+        "X-Body": body, "X-Response": response, "X-Status": String(status),
+      ])
+    }
+    let page = try await guardrails.listBudgetPolicies(
+      offset: 0, limit: 4, workspaceID: "ws",
+      options: options(
+        "GET", root,
+        #"{"data":[{\#(fields),"updated_at":null,"member_count":1,"api_key_count":0}],"total_count":1}"#,
+        query: #"{"offset":"0","limit":"4","workspace_id":"ws"}"#))
+    XCTAssertEqual(page.totalCount, 1)
+    XCTAssertNil(page.data.first?.config.limitUSD)
+    let requestConfig = GuardrailBudgetPolicyAuthoringConfig(
+      includeBYOKInBudgets: false, limitUSD: nil, resetInterval: nil)
+    let response = #"{"data":{\#(fields)}}"#
+    let created = try await guardrails.createBudgetPolicy(
+      .init(config: requestConfig, name: "Budget", workspaceID: "ws"),
+      options: options(
+        "POST", root, response,
+        body: #"{"name":"Budget","policy_type":"budget","config":\#(config),"workspace_id":"ws"}"#,
+        status: 201))
+    let detail = try await guardrails.getBudgetPolicy(
+      id: created.data.id, workspaceID: "ws",
+      options: options(
+        "GET", item,
+        #"{"data":{\#(fields),"updated_at":null,"member_ids":["user"],"api_key_hashes":[],"opted_out_api_key_hashes":[],"overridden_api_key_hashes":[]}}"#,
+        query: workspace))
+    XCTAssertEqual(detail.data.memberIDs, ["user"])
+    _ = try await guardrails.updateBudgetPolicy(
+      id: detail.data.id, .init(config: requestConfig, name: "Budget", workspaceID: "ws"),
+      options: options(
+        "PUT", item, response,
+        body: #"{"name":"Budget","config":\#(config),"workspace_id":"ws"}"#))
+    let deleted = try await guardrails.deleteBudgetPolicy(
+      id: detail.data.id, workspaceID: "ws",
+      options: options("DELETE", item, #"{"data":true}"#, query: workspace))
+    XCTAssertTrue(deleted.data)
+    do {
+      _ = try await guardrails.getBudgetPolicy(
+        id: detail.data.id, workspaceID: "ws",
+        options: options("GET", item, "{}", query: workspace, status: 403))
+      XCTFail("Expected workspace authorization error")
+    } catch let error as OpenRouterError {
+      XCTAssertEqual(error.statusCode, 403)
+    }
+  }
+
   private func client(key: String? = "management-key") -> OpenRouterClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [GuardrailOfflineProtocol.self]

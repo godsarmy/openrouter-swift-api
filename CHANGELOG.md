@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Workspace budget guardrail policy listing, creation, detail retrieval, replacement, and deletion.
+
 - Account guardrail policy listing, creation, replacement, and deletion.
 
 - SCIM organization-role mapping listing, creation, and deletion.

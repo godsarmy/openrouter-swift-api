@@ -89,7 +89,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Asynchronous image and speech jobs](docs/guides/media.md#asynchronous-image-and-speech-jobs) are supported.
 [SCIM organization-role mappings](docs/guides/resources.md#scim) are supported.
 [Account guardrail policies](docs/guides/guardrails.md#account-policies) are supported.
-**Next in endpoint parity is budget guardrail policies.**
+[Budget guardrail policies](docs/guides/guardrails.md#workspace-budget-policies) are supported.
+**Next in endpoint parity is moderation guardrail policies.**
 The [December 9 audit](docs/reference/sdk-parity.md#december-9-coverage-audit) records 143 of 198 current operations in Swift.
 The [retained Zig route review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes) records the intern and benchmark compatibility decisions.
 Broader pagination helpers are secondary to closing

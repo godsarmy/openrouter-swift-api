@@ -106,6 +106,28 @@ values. `updateAccountPolicy` replaces the policy and its workspace coverage.
 `deleteAccountPolicy` returns a deletion confirmation. The server validates
 default-policy transitions and returns HTTP 409 for conflicts.
 
+## Workspace budget policies
+
+Use a management key to list, create, fetch, replace, or delete workspace
+budget policies. Organization management keys require a workspace ID.
+Workspace-scoped keys can omit it to use their own workspace.
+
+```swift
+let policy = try await client.guardrails.createBudgetPolicy(
+  .init(config: .init(includeBYOKInBudgets: false, limitUSD: 200,
+                      resetInterval: "monthly"),
+        name: "Monthly budget", workspaceID: workspaceID))
+let detail = try await client.guardrails.getBudgetPolicy(
+  id: policy.data.id, workspaceID: workspaceID)
+```
+
+The write config sends both `limitUSD` and `resetInterval`, including explicit
+nulls when both are nil. On replacement, omit both assignment lists to retain
+the current assignments, or supply both lists to replace them. Empty lists
+clear direct assignments. Detail responses include members and API keys
+assigned to the policy. Server authorization and conflicts are returned
+through `OpenRouterError`.
+
 ## Content filters
 
 Custom filters carry a regex `pattern`, an `action`, and an optional label.

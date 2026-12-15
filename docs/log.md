@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-14
+
+- Added workspace budget guardrail policy guidance. Swift covers 168 of 198 operations in the December 9 inventory.
+
 ## 2026-12-11
 
 - Added account guardrail policy guidance. Swift covers 163 of 198 operations in the December 9 inventory.

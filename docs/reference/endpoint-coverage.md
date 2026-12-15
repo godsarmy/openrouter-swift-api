@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 163 |
-| Current-spec operations not implemented | 35 |
+| Current-spec operations implemented by the SDK | 168 |
+| Current-spec operations not implemented | 30 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -449,11 +449,11 @@ availability, and server override before implementing it.
 | [ ] | PATCH | `/guardrails/policies/assignments/scim-groups/{mapping_id}` | `updateScimGroupPolicyAssignment` |
 | [ ] | DELETE | `/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs` | `deleteScimGroupPolicyOptOut` |
 | [ ] | GET | `/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs` | `listScimGroupPolicyOptOuts` |
-| [ ] | GET | `/guardrails/policies/budget` | `listBudgetPolicies` |
-| [ ] | POST | `/guardrails/policies/budget` | `createBudgetPolicy` |
-| [ ] | DELETE | `/guardrails/policies/budget/{id}` | `deleteBudgetPolicy` |
-| [ ] | GET | `/guardrails/policies/budget/{id}` | `getBudgetPolicy` |
-| [ ] | PUT | `/guardrails/policies/budget/{id}` | `updateBudgetPolicy` |
+| [x] | GET | `/guardrails/policies/budget` | `listBudgetPolicies`; alias: `client.guardrails.listBudgetPolicies` |
+| [x] | POST | `/guardrails/policies/budget` | `createBudgetPolicy`; alias: `client.guardrails.createBudgetPolicy` |
+| [x] | DELETE | `/guardrails/policies/budget/{id}` | `deleteBudgetPolicy`; alias: `client.guardrails.deleteBudgetPolicy` |
+| [x] | GET | `/guardrails/policies/budget/{id}` | `getBudgetPolicy`; alias: `client.guardrails.getBudgetPolicy` |
+| [x] | PUT | `/guardrails/policies/budget/{id}` | `updateBudgetPolicy`; alias: `client.guardrails.updateBudgetPolicy` |
 | [ ] | GET | `/guardrails/policies/capacity` | `listCapacityPolicies` |
 | [ ] | POST | `/guardrails/policies/capacity` | `createCapacityPolicy` |
 | [ ] | DELETE | `/guardrails/policies/capacity/{id}` | `deleteCapacityPolicy` |
