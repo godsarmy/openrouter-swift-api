@@ -149,6 +149,28 @@ to retain them, or supply both lists to replace them. Empty lists clear direct
 assignments. Details include assigned members and API keys, plus applicable
 workspace-default and account-policy metadata.
 
+## Workspace model availability policies
+
+Use a management key to list, create, fetch, replace, or delete workspace
+model availability policies. Supply the workspace ID when using an
+organization management key. A workspace-scoped key can use its own workspace
+by omitting the ID.
+
+```swift
+let policy = try await client.guardrails.createModelAvailabilityPolicy(
+  .init(config: [
+    "allowed_models": .array([.string("openai/gpt-4o")]),
+    "allowed_providers": .array([.string("openai")])
+  ], name: "Approved models", workspaceID: workspaceID))
+let detail = try await client.guardrails.getModelAvailabilityPolicy(
+  id: policy.data.id, workspaceID: workspaceID)
+```
+
+The configuration accepts model, provider, and data policy settings as JSON,
+including explicit nulls. Updating replaces the name and configuration. Omit
+both direct assignment lists to retain them, or send both to replace them.
+Two empty lists clear direct assignments.
+
 ## Content filters
 
 Custom filters carry a regex `pattern`, an `action`, and an optional label.

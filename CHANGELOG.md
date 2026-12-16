@@ -8,6 +8,8 @@ This project follows semantic versioning once public releases are tagged.
 
 ### Added
 
+- Workspace model availability guardrail policy listing, creation, detail retrieval, replacement, and deletion.
+
 - Workspace moderation guardrail policy listing, creation, detail retrieval, replacement, and deletion.
 
 - Workspace budget guardrail policy listing, creation, detail retrieval, replacement, and deletion.

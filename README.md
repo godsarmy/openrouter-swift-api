@@ -91,7 +91,8 @@ The [server-tool catalog](docs/guides/server-tools.md) is implemented.
 [Account guardrail policies](docs/guides/guardrails.md#account-policies) are supported.
 [Budget guardrail policies](docs/guides/guardrails.md#workspace-budget-policies) are supported.
 [Moderation guardrail policies](docs/guides/guardrails.md#workspace-moderation-policies) are supported.
-**Next in endpoint parity is model availability guardrail policies.**
+[Model availability guardrail policies](docs/guides/guardrails.md#workspace-model-availability-policies) are supported.
+**Next in endpoint parity is capacity guardrail policies.**
 The [December 9 audit](docs/reference/sdk-parity.md#december-9-coverage-audit) records 143 of 198 current operations in Swift.
 The [retained Zig route review](docs/reference/sdk-parity.md#december-8-review-of-retained-routes) records the intern and benchmark compatibility decisions.
 Broader pagination helpers are secondary to closing

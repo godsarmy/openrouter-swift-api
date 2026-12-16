@@ -32,8 +32,8 @@ for the snapshot digest and tracker revisions.
 | Inventory | Unique method/path operations |
 |---|---:|
 | Listed in the current specification | 198 |
-| Current-spec operations implemented by the SDK | 173 |
-| Current-spec operations not implemented | 25 |
+| Current-spec operations implemented by the SDK | 178 |
+| Current-spec operations not implemented | 20 |
 | SDK legacy operations absent from the specification | 1 |
 
 Repeated summary and detail rows count once. Coverage is matched by HTTP method
@@ -459,11 +459,11 @@ availability, and server override before implementing it.
 | [ ] | DELETE | `/guardrails/policies/capacity/{id}` | `deleteCapacityPolicy` |
 | [ ] | GET | `/guardrails/policies/capacity/{id}` | `getCapacityPolicy` |
 | [ ] | PUT | `/guardrails/policies/capacity/{id}` | `updateCapacityPolicy` |
-| [ ] | GET | `/guardrails/policies/model-availability` | `listModelAvailabilityPolicies` |
-| [ ] | POST | `/guardrails/policies/model-availability` | `createModelAvailabilityPolicy` |
-| [ ] | DELETE | `/guardrails/policies/model-availability/{id}` | `deleteModelAvailabilityPolicy` |
-| [ ] | GET | `/guardrails/policies/model-availability/{id}` | `getModelAvailabilityPolicy` |
-| [ ] | PUT | `/guardrails/policies/model-availability/{id}` | `updateModelAvailabilityPolicy` |
+| [x] | GET | `/guardrails/policies/model-availability` | `listModelAvailabilityPolicies`; alias: `client.guardrails.listModelAvailabilityPolicies` |
+| [x] | POST | `/guardrails/policies/model-availability` | `createModelAvailabilityPolicy`; alias: `client.guardrails.createModelAvailabilityPolicy` |
+| [x] | DELETE | `/guardrails/policies/model-availability/{id}` | `deleteModelAvailabilityPolicy`; alias: `client.guardrails.deleteModelAvailabilityPolicy` |
+| [x] | GET | `/guardrails/policies/model-availability/{id}` | `getModelAvailabilityPolicy`; alias: `client.guardrails.getModelAvailabilityPolicy` |
+| [x] | PUT | `/guardrails/policies/model-availability/{id}` | `updateModelAvailabilityPolicy`; alias: `client.guardrails.updateModelAvailabilityPolicy` |
 | [x] | GET | `/guardrails/policies/moderation` | `listModerationPolicies`; alias: `client.guardrails.listModerationPolicies` |
 | [x] | POST | `/guardrails/policies/moderation` | `createModerationPolicy`; alias: `client.guardrails.createModerationPolicy` |
 | [x] | DELETE | `/guardrails/policies/moderation/{id}` | `deleteModerationPolicy`; alias: `client.guardrails.deleteModerationPolicy` |

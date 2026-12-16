@@ -1,5 +1,9 @@
 # Documentation update log
 
+## 2026-12-15
+
+- Added workspace model availability policy guidance. Swift covers 178 of 198 operations in the December 9 inventory.
+
 ## 2026-12-14
 
 - Added workspace moderation guardrail policy guidance. Swift covers 173 of 198 operations in the December 9 inventory.
